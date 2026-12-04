@@ -1,0 +1,3292 @@
+{
+  "singleColumnBook": [
+    {
+      "pageNumber": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "ON ATTENTIVE READING",
+          "dir": "ltr",
+          "width": 101.5,
+          "height": 9.0,
+          "transform": [
+            9.0,
+            0,
+            0,
+            9.0,
+            72.0,
+            754.05
+          ],
+          "fontName": "Times-Italic",
+          "hasEOL": false
+        },
+        {
+          "str": "Chapter I: The Quiet Page",
+          "dir": "ltr",
+          "width": 227.76,
+          "height": 20.0,
+          "transform": [
+            20.0,
+            0,
+            0,
+            20.0,
+            72.0,
+            685.66
+          ],
+          "fontName": "Times-Bold",
+          "hasEOL": false
+        },
+        {
+          "str": "T ",
+          "dir": "ltr",
+          "width": 22.68,
+          "height": 34.0,
+          "transform": [
+            34.0,
+            0,
+            0,
+            34.0,
+            72.0,
+            616.62
+          ],
+          "fontName": "Times-Bold",
+          "hasEOL": false
+        },
+        {
+          "str": "he eye moves in quick saccades across a printed line,",
+          "dir": "ltr",
+          "width": 254.6,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            102.0,
+            641.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "pausing only briefly before returning to the left margin.",
+          "dir": "ltr",
+          "width": 266.29,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            102.0,
+            623.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "When a page is densely typeset, neighboring lines compete",
+          "dir": "ltr",
+          "width": 283.62,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            605.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "for peripheral attention and pull the reader off course. ",
+          "dir": "ltr",
+          "width": 257.59,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            587.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "1",
+          "dir": "ltr",
+          "width": 3.75,
+          "height": 7.5,
+          "transform": [
+            7.5,
+            0,
+            0,
+            7.5,
+            330.59,
+            592.87
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "A calm visual anchor lets the reader stay oriented without",
+          "dir": "ltr",
+          "width": 276.95,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            569.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "reflowing typography or hiding the surrounding context. ",
+          "dir": "ltr",
+          "width": 270.97,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            551.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "2",
+          "dir": "ltr",
+          "width": 3.75,
+          "height": 7.5,
+          "transform": [
+            7.5,
+            0,
+            0,
+            7.5,
+            343.97,
+            556.87
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Preserving the original page geometry keeps diagrams, margins,",
+          "dir": "ltr",
+          "width": 308.28,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            533.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "and spatial memory intact across long reading sessions.",
+          "dir": "ltr",
+          "width": 265.97,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            515.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Second paragraph begins after a clear vertical break so that",
+          "dir": "ltr",
+          "width": 283.57,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            483.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "paragraph rhythm remains natural on desktop and laptop screens.",
+          "dir": "ltr",
+          "width": 312.94,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            465.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Keyboard navigation advances one visual line at a time while",
+          "dir": "ltr",
+          "width": 294.95,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            447.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "holding Shift reveals the entire page instantaneously.",
+          "dir": "ltr",
+          "width": 254.3,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            429.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "1. Rayner, K. Eye movements in reading and information processing.",
+          "dir": "ltr",
+          "width": 263.59,
+          "height": 9.5,
+          "transform": [
+            9.5,
+            0,
+            0,
+            9.5,
+            72.0,
+            117.94
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "2. Spatial layout supports look-back navigation in long-form books.",
+          "dir": "ltr",
+          "width": 257.54,
+          "height": 9.5,
+          "transform": [
+            9.5,
+            0,
+            0,
+            9.5,
+            72.0,
+            104.94
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "1",
+          "dir": "ltr",
+          "width": 5.0,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            303.5,
+            39.83
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "ON ATTENTIVE READING",
+          "dir": "ltr",
+          "width": 101.5,
+          "height": 9.0,
+          "transform": [
+            9.0,
+            0,
+            0,
+            9.0,
+            72.0,
+            754.05
+          ],
+          "fontName": "Times-Italic",
+          "hasEOL": false
+        },
+        {
+          "str": "1.2 Continuity Across Page Boundaries",
+          "dir": "ltr",
+          "width": 250.42,
+          "height": 15.0,
+          "transform": [
+            15.0,
+            0,
+            0,
+            15.0,
+            72.0,
+            700.75
+          ],
+          "fontName": "Times-Bold",
+          "hasEOL": false
+        },
+        {
+          "str": "Moving past the final line of a page should advance smoothly",
+          "dir": "ltr",
+          "width": 295.97,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            671.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "to the first body line of the next non-blank page.",
+          "dir": "ltr",
+          "width": 231.97,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            653.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Running headers and page numbers are recognized as marginalia ",
+          "dir": "ltr",
+          "width": 311.92,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            635.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "3",
+          "dir": "ltr",
+          "width": 3.75,
+          "height": 7.5,
+          "transform": [
+            7.5,
+            0,
+            0,
+            7.5,
+            384.92,
+            640.87
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "so readers do not waste keystrokes stepping through page headers.",
+          "dir": "ltr",
+          "width": 318.6,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            617.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Clicking any line jumps focus directly to that line, and zoom",
+          "dir": "ltr",
+          "width": 290.99,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            599.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "changes preserve the exact line index without losing place.",
+          "dir": "ltr",
+          "width": 282.28,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            581.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "2",
+          "dir": "ltr",
+          "width": 5.0,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            303.5,
+            39.83
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": []
+    },
+    {
+      "pageNumber": 4,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "ON ATTENTIVE READING",
+          "dir": "ltr",
+          "width": 101.5,
+          "height": 9.0,
+          "transform": [
+            9.0,
+            0,
+            0,
+            9.0,
+            72.0,
+            754.05
+          ],
+          "fontName": "Times-Italic",
+          "hasEOL": false
+        },
+        {
+          "str": "After skipping the blank page, reading resumes cleanly here.",
+          "dir": "ltr",
+          "width": 291.26,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            697.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "All settings and reading positions remain strictly local to the",
+          "dir": "ltr",
+          "width": 289.66,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            679.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "device using the document fingerprint inside IndexedDB.",
+          "dir": "ltr",
+          "width": 275.63,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            661.4
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "4",
+          "dir": "ltr",
+          "width": 5.0,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            303.5,
+            39.83
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        }
+      ]
+    }
+  ],
+  "edgeCases": [
+    {
+      "pageNumber": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "Two-Column Layout Sample",
+          "dir": "ltr",
+          "width": 173.46,
+          "height": 14.0,
+          "transform": [
+            14.0,
+            0,
+            0,
+            14.0,
+            54.0,
+            726.96
+          ],
+          "fontName": "Times-Bold",
+          "hasEOL": false
+        },
+        {
+          "str": "Left column line one explains how two-column",
+          "dir": "ltr",
+          "width": 199.48,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            54.0,
+            693.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Right column line one continues the article",
+          "dir": "ltr",
+          "width": 180.82,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            326.0,
+            693.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "journals pack dense prose side by side on",
+          "dir": "ltr",
+          "width": 173.51,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            54.0,
+            677.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "across a clear central vertical gutter that",
+          "dir": "ltr",
+          "width": 167.36,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            326.0,
+            677.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a single sheet of paper. Line focus in v1",
+          "dir": "ltr",
+          "width": 167.67,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            54.0,
+            661.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "targets single-column books first, so this",
+          "dir": "ltr",
+          "width": 170.33,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            54.0,
+            645.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "separates the two reading streams. Without",
+          "dir": "ltr",
+          "width": 180.8,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            326.0,
+            661.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "column segmentation, baseline clustering",
+          "dir": "ltr",
+          "width": 173.82,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            326.0,
+            645.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "layout should be detected reliably and offer",
+          "dir": "ltr",
+          "width": 182.54,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            54.0,
+            629.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "would merge unrelated clauses across the",
+          "dir": "ltr",
+          "width": 174.08,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            326.0,
+            629.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "the manual ruler to the reader right away.",
+          "dir": "ltr",
+          "width": 173.79,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            54.0,
+            613.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "gutter, so we flag this page automatically.",
+          "dir": "ltr",
+          "width": 175.56,
+          "height": 10.5,
+          "transform": [
+            10.5,
+            0,
+            0,
+            10.5,
+            326.0,
+            613.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "Quarterly Metrics Table",
+          "dir": "ltr",
+          "width": 133.38,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            54.0,
+            727.52
+          ],
+          "fontName": "Helvetica-Bold",
+          "hasEOL": false
+        },
+        {
+          "str": "Quarter",
+          "dir": "ltr",
+          "width": 33.9,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            54.0,
+            692.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Q1 2026",
+          "dir": "ltr",
+          "width": 38.36,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            54.0,
+            674.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Q1 2026",
+          "dir": "ltr",
+          "width": 38.36,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            54.0,
+            656.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Q2 2026",
+          "dir": "ltr",
+          "width": 38.36,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            54.0,
+            638.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Q2 2026",
+          "dir": "ltr",
+          "width": 38.36,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            54.0,
+            620.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Q3 2026",
+          "dir": "ltr",
+          "width": 38.36,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            54.0,
+            602.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Region",
+          "dir": "ltr",
+          "width": 31.68,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            150.0,
+            692.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "North",
+          "dir": "ltr",
+          "width": 24.45,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            150.0,
+            674.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "South",
+          "dir": "ltr",
+          "width": 26.13,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            150.0,
+            656.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "North",
+          "dir": "ltr",
+          "width": 24.45,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            150.0,
+            638.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "South",
+          "dir": "ltr",
+          "width": 26.13,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            150.0,
+            620.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "West",
+          "dir": "ltr",
+          "width": 22.78,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            150.0,
+            602.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Units",
+          "dir": "ltr",
+          "width": 22.78,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            250.0,
+            692.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "1,240",
+          "dir": "ltr",
+          "width": 25.02,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            250.0,
+            674.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "980",
+          "dir": "ltr",
+          "width": 16.68,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            250.0,
+            656.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "1,410",
+          "dir": "ltr",
+          "width": 25.02,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            250.0,
+            638.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "1,105",
+          "dir": "ltr",
+          "width": 25.02,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            250.0,
+            620.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "1,620",
+          "dir": "ltr",
+          "width": 25.02,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            250.0,
+            602.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Revenue",
+          "dir": "ltr",
+          "width": 40.02,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            340.0,
+            692.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "$48,200",
+          "dir": "ltr",
+          "width": 36.14,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            340.0,
+            674.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "$39,100",
+          "dir": "ltr",
+          "width": 36.14,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            340.0,
+            656.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "$54,900",
+          "dir": "ltr",
+          "width": 36.14,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            340.0,
+            638.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "$43,800",
+          "dir": "ltr",
+          "width": 36.14,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            340.0,
+            620.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "$62,400",
+          "dir": "ltr",
+          "width": 36.14,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            340.0,
+            602.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "Delta",
+          "dir": "ltr",
+          "width": 23.34,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            440.0,
+            692.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "+4.2%",
+          "dir": "ltr",
+          "width": 28.63,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            440.0,
+            674.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "+2.1%",
+          "dir": "ltr",
+          "width": 28.63,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            440.0,
+            656.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "+6.8%",
+          "dir": "ltr",
+          "width": 28.63,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            440.0,
+            638.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "+5.4%",
+          "dir": "ltr",
+          "width": 28.63,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            440.0,
+            620.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        },
+        {
+          "str": "+8.1%",
+          "dir": "ltr",
+          "width": 28.63,
+          "height": 10.0,
+          "transform": [
+            10.0,
+            0,
+            0,
+            10.0,
+            440.0,
+            602.93
+          ],
+          "fontName": "Helvetica",
+          "hasEOL": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "width": 841.89,
+      "height": 595.28,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "Landscape A4 page verifies mixed page dimensions in the same PDF.",
+          "dir": "ltr",
+          "width": 335.62,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            492.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Each page computes its own normalized coordinate box independently.",
+          "dir": "ltr",
+          "width": 342.28,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            472.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "Zoom and active-line anchoring adapt smoothly to wider pages.",
+          "dir": "ltr",
+          "width": 306.29,
+          "height": 12.0,
+          "transform": [
+            12.0,
+            0,
+            0,
+            12.0,
+            72.0,
+            452.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": [
+        {
+          "str": "R",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 8.0,
+          "transform": [
+            8.0,
+            0,
+            0,
+            8.0,
+            657.4,
+            712.0
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            706.0
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            702.66
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            697.33
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            694.0
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            688.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            682.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "p",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            673.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            668.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "g",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            662.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            657.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "l",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            650.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "i",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            647.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            641.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            636.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            629.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "w",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 8.7,
+          "transform": [
+            8.7,
+            0,
+            0,
+            8.7,
+            657.4,
+            621.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            615.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            608.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            602.69
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "m",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 9.34,
+          "transform": [
+            9.3,
+            0,
+            0,
+            9.3,
+            657.4,
+            593.35
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            588.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "i",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            584.69
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            578.69
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "s",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.7,
+          "transform": [
+            4.7,
+            0,
+            0,
+            4.7,
+            657.4,
+            574.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            565.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            561.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            555.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            549.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            545.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            540.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            534.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            528.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            522.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "p",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            516.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "-",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            512.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            508.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            502.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "-",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            498.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "b",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            492.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            486.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            483.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            480.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            474.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "m",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 9.34,
+          "transform": [
+            9.3,
+            0,
+            0,
+            9.3,
+            657.4,
+            464.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "f",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            457.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            451.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            447.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            657.4,
+            441.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "h",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            435.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            430.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            423.05
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            417.72
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            412.39
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            657.4,
+            406.39
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            657.4,
+            401.06
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            657.4,
+            397.07
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.0,
+          "transform": [
+            3.0,
+            0,
+            0,
+            3.0,
+            657.4,
+            394.07
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "R",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 8.0,
+          "transform": [
+            8.0,
+            0,
+            0,
+            8.0,
+            677.4,
+            712.0
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            706.0
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            702.66
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            697.33
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            694.0
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            688.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            682.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "p",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            673.67
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            668.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "g",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            662.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            657.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "l",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            650.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "i",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            647.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            641.34
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            636.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            627.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            621.01
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            615.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "s",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.7,
+          "transform": [
+            4.7,
+            0,
+            0,
+            4.7,
+            677.4,
+            608.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "h",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            602.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            596.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "u",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            590.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "l",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            586.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            580.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            571.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            565.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            677.4,
+            561.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "m",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 9.34,
+          "transform": [
+            9.3,
+            0,
+            0,
+            9.3,
+            677.4,
+            552.35
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            547.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "l",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            543.68
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "i",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            540.35
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "z",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            535.02
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            529.69
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "c",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            521.36
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "l",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            518.03
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            512.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            507.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            501.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "l",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            498.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "y",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            492.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            485.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            479.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "u",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            470.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "p",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            464.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            677.4,
+            460.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "i",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            457.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "g",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            451.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "h",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            445.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            442.03
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "c",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            433.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            427.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "o",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            421.7
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "r",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.0,
+          "transform": [
+            4.0,
+            0,
+            0,
+            4.0,
+            677.4,
+            417.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "d",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            411.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "i",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            408.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "n",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 6.0,
+          "transform": [
+            6.0,
+            0,
+            0,
+            6.0,
+            677.4,
+            402.37
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "a",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            397.04
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "t",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.34,
+          "transform": [
+            3.3,
+            0,
+            0,
+            3.3,
+            677.4,
+            393.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "e",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 5.33,
+          "transform": [
+            5.3,
+            0,
+            0,
+            5.3,
+            677.4,
+            388.38
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": "s",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 4.7,
+          "transform": [
+            4.7,
+            0,
+            0,
+            4.7,
+            677.4,
+            383.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        },
+        {
+          "str": ".",
+          "dir": "ltr",
+          "width": 12.0,
+          "height": 3.0,
+          "transform": [
+            3.0,
+            0,
+            0,
+            3.0,
+            677.4,
+            380.71
+          ],
+          "fontName": "Times-Roman",
+          "hasEOL": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "items": []
+    }
+  ]
+}

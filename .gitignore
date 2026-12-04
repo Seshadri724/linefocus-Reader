@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build & PWA outputs
+dist/
+dist-ssr/
+dev-dist/
+.vite/
+*.tsbuildinfo
+
+# Test & coverage outputs (Vitest / Playwright)
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Python fixture scripts
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/

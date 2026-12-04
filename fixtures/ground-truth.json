@@ -1,0 +1,231 @@
+{
+  "singleColumnBook": [
+    {
+      "pageNumber": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "reliable": true,
+      "reason": "ok",
+      "lines": [
+        {
+          "text": "ON ATTENTIVE READING",
+          "role": "header",
+          "navigable": false
+        },
+        {
+          "text": "Chapter I: The Quiet Page",
+          "role": "heading",
+          "navigable": true
+        },
+        {
+          "text": "The eye moves in quick saccades across a printed line,",
+          "role": "body",
+          "navigable": true,
+          "hasDropCap": true
+        },
+        {
+          "text": "pausing only briefly before returning to the left margin.",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "When a page is densely typeset, neighboring lines compete",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "for peripheral attention and pull the reader off course.1",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": true
+        },
+        {
+          "text": "A calm visual anchor lets the reader stay oriented without",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "reflowing typography or hiding the surrounding context.2",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": true
+        },
+        {
+          "text": "Preserving the original page geometry keeps diagrams, margins,",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "and spatial memory intact across long reading sessions.",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "Second paragraph begins after a clear vertical break so that",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "paragraph rhythm remains natural on desktop and laptop screens.",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "Keyboard navigation advances one visual line at a time while",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "holding Shift reveals the entire page instantaneously.",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "1. Rayner, K. Eye movements in reading and information processing.",
+          "role": "footnote",
+          "navigable": true
+        },
+        {
+          "text": "2. Spatial layout supports look-back navigation in long-form books.",
+          "role": "footnote",
+          "navigable": true
+        },
+        {
+          "text": "1",
+          "role": "footer",
+          "navigable": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "reliable": true,
+      "reason": "ok",
+      "lines": [
+        {
+          "text": "ON ATTENTIVE READING",
+          "role": "header",
+          "navigable": false
+        },
+        {
+          "text": "1.2 Continuity Across Page Boundaries",
+          "role": "heading",
+          "navigable": true
+        },
+        {
+          "text": "Moving past the final line of a page should advance smoothly",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "to the first body line of the next non-blank page.",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "Running headers and page numbers are recognized as marginalia3",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": true
+        },
+        {
+          "text": "so readers do not waste keystrokes stepping through page headers.",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "Clicking any line jumps focus directly to that line, and zoom",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "changes preserve the exact line index without losing place.",
+          "role": "body",
+          "navigable": true,
+          "hasSuperscript": false
+        },
+        {
+          "text": "2",
+          "role": "footer",
+          "navigable": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "width": 612.0,
+      "height": 792.0,
+      "reliable": true,
+      "reason": "blank",
+      "lines": []
+    },
+    {
+      "pageNumber": 4,
+      "width": 612.0,
+      "height": 792.0,
+      "reliable": true,
+      "reason": "ok",
+      "lines": [
+        {
+          "text": "ON ATTENTIVE READING",
+          "role": "header",
+          "navigable": false
+        },
+        {
+          "text": "After skipping the blank page, reading resumes cleanly here.",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "All settings and reading positions remain strictly local to the",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "device using the document fingerprint inside IndexedDB.",
+          "role": "body",
+          "navigable": true
+        },
+        {
+          "text": "4",
+          "role": "footer",
+          "navigable": false
+        }
+      ]
+    }
+  ],
+  "edgeCases": [
+    {
+      "pageNumber": 1,
+      "expectedReason": "multi-column"
+    },
+    {
+      "pageNumber": 2,
+      "expectedReason": "table"
+    },
+    {
+      "pageNumber": 3,
+      "expectedReason": "ok",
+      "expectedLineCount": 3
+    },
+    {
+      "pageNumber": 4,
+      "expectedReason": "ok",
+      "expectedLineCount": 2
+    },
+    {
+      "pageNumber": 5,
+      "expectedReason": "scanned-or-blank"
+    }
+  ]
+}
