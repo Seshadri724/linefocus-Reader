@@ -1,10 +1,19 @@
 import React, { useRef, useState } from 'react';
+import type { RecentBookMeta } from '../types/reader.ts';
 
 export interface EmptyStateProps {
+  recentBooks: readonly RecentBookMeta[];
   onOpenFile: (file: File) => void;
+  onOpenSample: () => void;
+  onOpenRecent: (book: RecentBookMeta) => void;
 }
 
-export const EmptyState: React.FC<EmptyStateProps> = ({ onOpenFile }) => {
+export const EmptyState: React.FC<EmptyStateProps> = ({
+  recentBooks,
+  onOpenFile,
+  onOpenSample,
+  onOpenRecent,
+}) => {
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -14,11 +23,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ onOpenFile }) => {
         className={`dropzone-card ${dragging ? 'is-dragging' : ''}`}
         onDragOver={(e) => {
           e.preventDefault();
+          e.stopPropagation();
           setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => {
           e.preventDefault();
+          e.stopPropagation();
           setDragging(false);
           const file = e.dataTransfer.files[0];
           if (file) onOpenFile(file);
@@ -31,13 +42,24 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ onOpenFile }) => {
           the ability to look back.
         </p>
 
-        <button
-          type="button"
-          className="empty-open-btn"
-          onClick={() => inputRef.current?.click()}
-        >
-          Choose a PDF file
-        </button>
+        <div className="empty-cta-row">
+          <button
+            type="button"
+            className="empty-open-btn"
+            onClick={() => inputRef.current?.click()}
+          >
+            Choose a PDF file
+          </button>
+          <button
+            type="button"
+            className="toolbar-btn"
+            data-testid="try-sample-btn"
+            onClick={onOpenSample}
+          >
+            Try a sample PDF
+          </button>
+        </div>
+
         <input
           ref={inputRef}
           type="file"
@@ -53,6 +75,28 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ onOpenFile }) => {
         />
         <p className="empty-drop-hint">or drag and drop a PDF anywhere here</p>
 
+        {recentBooks.length > 0 && (
+          <section className="recent-shelf" aria-label="Continue reading">
+            <h2 className="recent-shelf-title">Continue reading (stored locally)</h2>
+            <ul className="recent-shelf-list">
+              {recentBooks.map((book) => (
+                <li key={book.fingerprint}>
+                  <button
+                    type="button"
+                    className="recent-book-btn"
+                    onClick={() => onOpenRecent(book)}
+                  >
+                    <span className="recent-book-name">{book.fileName}</span>
+                    <span className="recent-book-meta">
+                      Page {book.pageNumber} / {book.pageCount}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <dl className="shortcuts-grid" aria-label="Keyboard shortcuts">
           <div>
             <dt>↓ / Space</dt>
@@ -63,8 +107,12 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ onOpenFile }) => {
             <dd>Previous line</dd>
           </div>
           <div>
-            <dt>F</dt>
-            <dd>Focus on / off</dd>
+            <dt>J / K</dt>
+            <dd>Paragraph jump</dd>
+          </div>
+          <div>
+            <dt>F / R</dt>
+            <dd>Focus / Ruler</dd>
           </div>
           <div>
             <dt>1 / 3 / 5</dt>
@@ -73,10 +121,6 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ onOpenFile }) => {
           <div>
             <dt>Hold Shift</dt>
             <dd>Reveal full page</dd>
-          </div>
-          <div>
-            <dt>Click line</dt>
-            <dd>Jump directly</dd>
           </div>
         </dl>
 

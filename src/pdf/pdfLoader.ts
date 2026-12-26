@@ -1,24 +1,63 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
+import type {
+  PDFDocumentLoadingTask,
+  PDFDocumentProxy,
+  PDFPageProxy,
+} from 'pdfjs-dist';
 import type {
   PageGeometryInput,
   PageRotation,
+  OutlineNode,
   RawTextItem,
 } from '../types/layout.ts';
 import type { ReaderError } from '../types/reader.ts';
 
-// Local bundled module worker — zero third-party network requests
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url,
-).toString();
+type PdfJsModule = typeof import('pdfjs-dist');
+let pdfjsPromise: Promise<PdfJsModule> | null = null;
 
-const MAX_RECOMMENDED_BYTES = 150 * 1024 * 1024; // 150 MB safety cap
+async function getPdfJs(): Promise<PdfJsModule> {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('pdfjs-dist').then((mod) => {
+      mod.GlobalWorkerOptions.workerSrc = new URL(
+        'pdfjs-dist/build/pdf.worker.min.mjs',
+        import.meta.url,
+      ).toString();
+      return mod;
+    });
+  }
+  return pdfjsPromise;
+}
+
+const MAX_RECOMMENDED_BYTES = 150 * 1024 * 1024;
 
 export interface LoadedPdf {
   doc: PDFDocumentProxy;
+  loadingTask: PDFDocumentLoadingTask;
   pageCount: number;
   bytes: Uint8Array;
+}
+
+/**
+ * Safely tears down a PDF.js v6 document via its loadingTask.destroy().
+ * (PDFDocumentProxy.destroy() was removed in PDF.js 6.)
+ */
+export async function destroyLoadedPdf(
+  loadingTask: PDFDocumentLoadingTask | null,
+  doc: PDFDocumentProxy | null,
+): Promise<void> {
+  try {
+    if (doc) {
+      await doc.cleanup(false);
+    }
+  } catch {
+    // Ignore cleanup errors on already-torn-down documents
+  }
+  try {
+    if (loadingTask) {
+      await loadingTask.destroy();
+    }
+  } catch {
+    // Ignore destroy errors if task was already destroyed
+  }
 }
 
 export function classifyPdfError(err: unknown): ReaderError {
@@ -61,54 +100,47 @@ export function classifyPdfError(err: unknown): ReaderError {
   };
 }
 
-/**
- * Loads an untrusted PDF completely locally with scripting and eval disabled.
- */
 export async function loadLocalPdf(file: File): Promise<LoadedPdf> {
   if (
     file.type &&
     file.type !== 'application/pdf' &&
     !file.name.toLowerCase().endsWith('.pdf')
   ) {
-    const err: ReaderError = {
+    throw {
       code: 'invalid-type',
       title: 'Unsupported file type',
       message: 'Please choose a PDF file (.pdf).',
       canOfferManualRuler: false,
-    };
-    throw err;
+    } satisfies ReaderError;
   }
 
   if (file.size === 0) {
-    const err: ReaderError = {
+    throw {
       code: 'empty',
       title: 'Empty file',
       message: 'The selected file is 0 bytes and contains no pages.',
       canOfferManualRuler: false,
-    };
-    throw err;
+    } satisfies ReaderError;
   }
 
   if (file.size > MAX_RECOMMENDED_BYTES) {
-    const err: ReaderError = {
+    throw {
       code: 'too-large',
       title: 'PDF exceeds local memory safety limit',
       message:
         'Files larger than 150 MB may exhaust desktop browser memory. Split the PDF into smaller volumes to read smoothly.',
       canOfferManualRuler: false,
-    };
-    throw err;
+    } satisfies ReaderError;
   }
 
   const buffer = await file.arrayBuffer();
   const bytes = new Uint8Array(buffer);
+  const pdfjsLib = await getPdfJs();
 
   try {
     const loadingTask = pdfjsLib.getDocument({
       data: bytes,
-      // Security hardening: treat every PDF as untrusted
-      isEvalSupported: false,
-      enableScripting: false,
+      standardFontDataUrl: '/standard_fonts/',
       useSystemFonts: false,
       disableAutoFetch: true,
       disableStream: false,
@@ -116,17 +148,16 @@ export async function loadLocalPdf(file: File): Promise<LoadedPdf> {
 
     const doc = await loadingTask.promise;
     if (doc.numPages === 0) {
-      await doc.destroy();
-      const err: ReaderError = {
+      await destroyLoadedPdf(loadingTask, doc);
+      throw {
         code: 'empty',
         title: 'No pages found',
         message: 'This PDF contains zero pages.',
         canOfferManualRuler: false,
-      };
-      throw err;
+      } satisfies ReaderError;
     }
 
-    return { doc, pageCount: doc.numPages, bytes };
+    return { doc, loadingTask, pageCount: doc.numPages, bytes };
   } catch (err) {
     if (typeof err === 'object' && err !== null && 'code' in err) {
       throw err;
@@ -135,13 +166,11 @@ export async function loadLocalPdf(file: File): Promise<LoadedPdf> {
   }
 }
 
-/**
- * Extracts upright geometry input for our pure-TS line detector from a PDFPageProxy.
- */
 export async function extractPageGeometry(
   page: PDFPageProxy,
   pageNumber: number,
 ): Promise<PageGeometryInput> {
+  const pdfjsLib = await getPdfJs();
   const unrotatedViewport = page.getViewport({ scale: 1, rotation: 0 });
   const rawRotation = ((page.rotate % 360) + 360) % 360;
   const rotation: PageRotation =
@@ -168,7 +197,6 @@ export async function extractPageGeometry(
     });
   }
 
-  // Only inspect operator list when text is absent, to distinguish scanned vs blank pages
   let hasVisualContent = items.length > 0;
   if (items.length === 0) {
     try {
@@ -195,4 +223,51 @@ export async function extractPageGeometry(
     items,
     hasVisualContent,
   };
+}
+
+/**
+ * Extracts the PDF Table of Contents / Outline bookmarks (if present) and
+ * resolves destination references to 1-based page numbers.
+ */
+export async function extractDocumentOutline(
+  doc: PDFDocumentProxy,
+): Promise<OutlineNode[]> {
+  try {
+    const rawOutline = await doc.getOutline();
+    if (!rawOutline || rawOutline.length === 0) return [];
+
+    const resolvePage = async (dest: string | unknown[] | null): Promise<number | null> => {
+      if (!dest) return null;
+      try {
+        const explicit = typeof dest === 'string' ? await doc.getDestination(dest) : dest;
+        if (!Array.isArray(explicit) || !explicit[0]) return null;
+        const ref = explicit[0];
+        if (typeof ref === 'number') return ref + 1;
+        const pageIndex = await doc.getPageIndex(ref as Parameters<PDFDocumentProxy['getPageIndex']>[0]);
+        return pageIndex + 1;
+      } catch {
+        return null;
+      }
+    };
+
+    const convert = async (
+      items: NonNullable<Awaited<ReturnType<PDFDocumentProxy['getOutline']>>>,
+    ): Promise<OutlineNode[]> => {
+      const out: OutlineNode[] = [];
+      for (const item of items) {
+        const pageNumber = await resolvePage(item.dest);
+        const children = item.items && item.items.length > 0 ? await convert(item.items) : [];
+        out.push({
+          title: item.title || 'Untitled section',
+          pageNumber,
+          children,
+        });
+      }
+      return out;
+    };
+
+    return await convert(rawOutline);
+  } catch {
+    return [];
+  }
 }

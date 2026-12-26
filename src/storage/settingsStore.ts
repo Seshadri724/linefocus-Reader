@@ -12,14 +12,23 @@ import {
 export class ReaderPersistence {
   private backend: StorageBackend = new MemoryStorageBackend();
   private initialized = false;
+  private initPromise: Promise<void> | null = null;
   public storageWarning: string | null = null;
 
   async init(): Promise<void> {
     if (this.initialized) return;
-    const { backend, warning } = await openStorageBackend();
-    this.backend = backend;
-    this.storageWarning = warning;
-    this.initialized = true;
+    if (!this.initPromise) {
+      this.initPromise = openStorageBackend()
+        .then(({ backend, warning }) => {
+          this.backend = backend;
+          this.storageWarning = warning;
+          this.initialized = true;
+        })
+        .finally(() => {
+          this.initPromise = null;
+        });
+    }
+    await this.initPromise;
   }
 
   async loadGlobalSettings(): Promise<GlobalSettings> {

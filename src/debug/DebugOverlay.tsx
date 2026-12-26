@@ -15,10 +15,41 @@ const ROLE_COLORS: Record<string, string> = {
   footer: '#6b7280',
 };
 
-/**
- * Phase 1 Debug View: renders every detected line bounding box, baseline,
- * index, role, superscript/drop-cap markers, and page reliability status.
- */
+function exportAnonymizedGeometry(layout: PageLayout): void {
+  const anonymized = {
+    pageNumber: layout.pageNumber,
+    width: layout.width,
+    height: layout.height,
+    rotation: layout.rotation,
+    bodyFontSize: layout.bodyFontSize,
+    columnCount: layout.columnCount,
+    reliability: layout.reliability,
+    lines: layout.lines.map((l) => ({
+      index: l.index,
+      role: l.role,
+      column: l.column,
+      navigable: l.navigable,
+      hasSuperscript: l.hasSuperscript,
+      hasDropCap: l.hasDropCap,
+      startsParagraph: l.startsParagraph,
+      fontSize: l.fontSize,
+      baselineY: l.baselineY,
+      box: l.box,
+      charCount: l.text.length,
+    })),
+  };
+
+  const blob = new Blob([JSON.stringify(anonymized, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `linefocus-debug-p${layout.pageNumber}-anonymized.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export const DebugOverlay: React.FC<DebugOverlayProps> = ({
   layout,
   scale,
@@ -31,9 +62,22 @@ export const DebugOverlay: React.FC<DebugOverlayProps> = ({
       aria-label={`Line detection debug overlay for page ${layout.pageNumber}`}
     >
       <div className="debug-page-badge">
-        P{layout.pageNumber} · {layout.lines.length} lines (
-        {layout.navigableLineIndices.length} nav) · body {layout.bodyFontSize}pt
-        · {layout.reliability.reason}
+        <span>
+          P{layout.pageNumber} · {layout.columnCount}col · {layout.lines.length} lines (
+          {layout.navigableLineIndices.length} nav) · body {layout.bodyFontSize}pt
+          · {layout.reliability.reason}
+        </span>
+        <button
+          type="button"
+          className="debug-export-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            exportAnonymizedGeometry(layout);
+          }}
+          title="Export anonymized line geometry JSON (no document text) for bug reports"
+        >
+          Export JSON
+        </button>
       </div>
       {layout.lines.map((line) => {
         const color = ROLE_COLORS[line.role] ?? '#16a34a';
@@ -53,11 +97,9 @@ export const DebugOverlay: React.FC<DebugOverlayProps> = ({
               backgroundColor: isActive ? `${color}28` : `${color}10`,
             }}
           >
-            <span
-              className="debug-line-tag"
-              style={{ backgroundColor: color }}
-            >
-              #{line.index} {line.role}
+            <span className="debug-line-tag" style={{ backgroundColor: color }}>
+              #{line.index} {line.column !== 'full' ? `${line.column[0]}:` : ''}
+              {line.role}
               {line.hasSuperscript ? ' +sup' : ''}
               {line.hasDropCap ? ' +drop' : ''}
             </span>

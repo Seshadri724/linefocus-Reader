@@ -6,9 +6,13 @@ export interface ErrorBannerProps {
   advisoryMessage: string | null;
   storageWarning: string | null;
   showManualRulerAction: boolean;
+  showOcrAction?: boolean;
+  ocrProgress?: number | null;
   onEnableManualRuler: () => void;
+  onRunLocalOcr?: () => void;
   onDismissError: () => void;
   onDismissAdvisory: () => void;
+  onDismissStorageWarning?: () => void;
 }
 
 export const ErrorBanner: React.FC<ErrorBannerProps> = ({
@@ -16,9 +20,13 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   advisoryMessage,
   storageWarning,
   showManualRulerAction,
+  showOcrAction = false,
+  ocrProgress = null,
   onEnableManualRuler,
+  onRunLocalOcr,
   onDismissError,
   onDismissAdvisory,
+  onDismissStorageWarning,
 }) => {
   if (!error && !advisoryMessage && !storageWarning) return null;
 
@@ -44,10 +52,20 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
         <div className="banner banner-advisory" role="status" data-testid="advisory-banner">
           <span>{advisoryMessage}</span>
           <div className="banner-actions">
-            {showManualRulerAction && (
+            {showOcrAction && onRunLocalOcr && (
               <button
                 type="button"
                 className="banner-btn banner-btn-primary"
+                disabled={ocrProgress !== null}
+                onClick={onRunLocalOcr}
+              >
+                {ocrProgress !== null ? `Local OCR… ${ocrProgress}%` : 'Run Local OCR'}
+              </button>
+            )}
+            {showManualRulerAction && (
+              <button
+                type="button"
+                className="banner-btn"
                 onClick={onEnableManualRuler}
               >
                 Use Manual Ruler
@@ -66,8 +84,18 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
       )}
 
       {storageWarning && (
-        <div className="banner banner-storage" role="status">
+        <div className="banner banner-storage" role="status" data-testid="storage-banner">
           <span>{storageWarning}</span>
+          {onDismissStorageWarning && (
+            <button
+              type="button"
+              className="banner-btn"
+              onClick={onDismissStorageWarning}
+              aria-label="Dismiss storage notice"
+            >
+              Dismiss
+            </button>
+          )}
         </div>
       )}
     </div>

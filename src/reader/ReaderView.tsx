@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { PageLayout } from '../types/layout.ts';
-import type { ClearLinesCount } from '../types/reader.ts';
+import type { ClearLinesCount, DarkCanvasMode, FocusStyle, RulerTint } from '../types/reader.ts';
 import { PageCanvas } from './PageCanvas.tsx';
 
 export interface ReaderViewProps {
@@ -12,16 +12,28 @@ export interface ReaderViewProps {
   activeLineIndex: number;
   zoom: number;
   focusEnabled: boolean;
+  focusStyle: FocusStyle;
+  rulerTint: RulerTint;
+  keepBlocksTogether: boolean;
   manualRulerEnabled: boolean;
+  wheelStepsLine: boolean;
+  followCursor: boolean;
   clearLines: ClearLinesCount;
   dimmingStrength: number;
   shiftRevealed: boolean;
   debugEnabled: boolean;
   themePageCanvas: boolean;
+  darkCanvasMode: DarkCanvasMode;
+  highlightedLinesByPage: ReadonlyMap<number, ReadonlySet<number>>;
   onJumpToLine: (pageNumber: number, lineIndex: number) => void;
+  onStepLine: (direction: 1 | -1) => void;
 }
 
-const RENDER_WINDOW_RADIUS = 2; // Keeps at most 5 canvases rendered at any time
+const EMPTY_SET: ReadonlySet<number> = new Set();
+const CANVAS_WINDOW_RADIUS = 2;
+const DOM_WINDOW_RADIUS = 4;
+const PAGE_GAP_PX = 24;
+const RAPID_STEP_THRESHOLD_MS = 140;
 
 export const ReaderView: React.FC<ReaderViewProps> = ({
   doc,
@@ -31,19 +43,65 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   activeLineIndex,
   zoom,
   focusEnabled,
+  focusStyle,
+  rulerTint,
+  keepBlocksTogether,
   manualRulerEnabled,
+  wheelStepsLine,
+  followCursor,
   clearLines,
   dimmingStrength,
   shiftRevealed,
   debugEnabled,
   themePageCanvas,
+  darkCanvasMode,
+  highlightedLinesByPage,
   onJumpToLine,
+  onStepLine,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const lastWheelAt = useRef(0);
+  const lastScrollStepAt = useRef(0);
 
-  // Keep the active line slightly above vertical center (~42% from viewport top)
+  const windowStart = Math.max(1, activePage - DOM_WINDOW_RADIUS);
+  const windowEnd = Math.min(pageCount, activePage + DOM_WINDOW_RADIUS);
+
+  const getEstimatedPageHeightPx = (pageNum: number): number => {
+    const layout = layouts.get(pageNum);
+    return Math.round((layout?.height ?? 792) * zoom);
+  };
+
+  let topSpacerHeight = 0;
+  for (let p = 1; p < windowStart; p++) {
+    topSpacerHeight += getEstimatedPageHeightPx(p) + PAGE_GAP_PX;
+  }
+
+  let bottomSpacerHeight = 0;
+  for (let p = windowEnd + 1; p <= pageCount; p++) {
+    bottomSpacerHeight += getEstimatedPageHeightPx(p) + PAGE_GAP_PX;
+  }
+
   useEffect(() => {
-    if (manualRulerEnabled) return;
+    const container = containerRef.current;
+    if (!container || !wheelStepsLine || manualRulerEnabled) return;
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.metaKey) return;
+      if (Math.abs(event.deltaY) < 6) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheelAt.current < 75) return;
+      lastWheelAt.current = now;
+      onStepLine(event.deltaY > 0 ? 1 : -1);
+    };
+
+    container.addEventListener('wheel', onWheel, { passive: false });
+    return () => container.removeEventListener('wheel', onWheel);
+  }, [wheelStepsLine, manualRulerEnabled, onStepLine]);
+
+  // Prevent competing smooth-scroll animations when holding Down/Space rapidly
+  useEffect(() => {
+    if (manualRulerEnabled || followCursor) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -61,17 +119,24 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
     const targetScrollTop =
       pageEl.offsetTop + lineCenterInPage - container.clientHeight * 0.42;
 
+    const now = performance.now();
+    const isRapidStepping = now - lastScrollStepAt.current < RAPID_STEP_THRESHOLD_MS;
+    lastScrollStepAt.current = now;
+
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     container.scrollTo({
       top: Math.max(0, targetScrollTop),
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: prefersReducedMotion || isRapidStepping ? 'auto' : 'smooth',
     });
-  }, [activePage, activeLineIndex, zoom, layouts, manualRulerEnabled]);
+  }, [activePage, activeLineIndex, zoom, layouts, manualRulerEnabled, followCursor]);
 
-  const pageNumbers = Array.from({ length: pageCount }, (_, i) => i + 1);
+  const mountedPages: number[] = [];
+  for (let p = windowStart; p <= windowEnd; p++) {
+    mountedPages.push(p);
+  }
 
   return (
     <main
@@ -81,9 +146,15 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
       aria-label="PDF document reader"
     >
       <div className="reader-pages-stack">
-        {pageNumbers.map((pageNumber) => {
+        {topSpacerHeight > 0 && (
+          <div
+            aria-hidden="true"
+            style={{ height: `${topSpacerHeight}px`, width: '1px' }}
+          />
+        )}
+        {mountedPages.map((pageNumber) => {
           const shouldRenderCanvas =
-            Math.abs(pageNumber - activePage) <= RENDER_WINDOW_RADIUS;
+            Math.abs(pageNumber - activePage) <= CANVAS_WINDOW_RADIUS;
           return (
             <PageCanvas
               key={pageNumber}
@@ -95,16 +166,28 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               isActivePage={pageNumber === activePage}
               activeLineIndex={pageNumber === activePage ? activeLineIndex : null}
               focusEnabled={focusEnabled}
+              focusStyle={focusStyle}
+              rulerTint={rulerTint}
+              keepBlocksTogether={keepBlocksTogether}
               manualRulerEnabled={manualRulerEnabled}
+              followCursor={followCursor}
               clearLines={clearLines}
               dimmingStrength={dimmingStrength}
               shiftRevealed={shiftRevealed}
               debugEnabled={debugEnabled}
               themePageCanvas={themePageCanvas}
+              darkCanvasMode={darkCanvasMode}
+              highlightedLineIndices={highlightedLinesByPage.get(pageNumber) ?? EMPTY_SET}
               onJumpToLine={onJumpToLine}
             />
           );
         })}
+        {bottomSpacerHeight > 0 && (
+          <div
+            aria-hidden="true"
+            style={{ height: `${bottomSpacerHeight}px`, width: '1px' }}
+          />
+        )}
       </div>
     </main>
   );
