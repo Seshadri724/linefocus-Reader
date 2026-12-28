@@ -253,6 +253,14 @@ export const App: React.FC = () => {
           }
         }
 
+        const isNarrow = typeof window !== 'undefined' && window.innerWidth < 768;
+        const autoMobileZoom = isNarrow
+          ? Math.min(
+              1.25,
+              Math.max(0.4, (window.innerWidth - 16) / (initialLayout?.width ?? 612)),
+            )
+          : 1.25;
+
         dispatch({
           type: 'LOAD_SUCCESS',
           doc: loaded.doc,
@@ -262,7 +270,7 @@ export const App: React.FC = () => {
           pageCount: loaded.pageCount,
           pageNumber: startPage,
           lineIndex: startLine,
-          zoom: saved?.zoom ?? 1.25,
+          zoom: saved?.zoom ?? autoMobileZoom,
           focusEnabled: saved?.focusEnabled ?? true,
           manualRulerEnabled: (saved?.manualRulerPages ?? []).includes(startPage) || (saved?.manualRulerEnabled ?? false),
           manualRulerPages: saved?.manualRulerPages ?? [],
@@ -936,6 +944,7 @@ export const App: React.FC = () => {
         if (file) void handleOpenFile(file);
       }}
     >
+      {session.doc !== null && (
       <Toolbar
         visible={chromeVisible}
         fileName={session.fileName}
@@ -986,6 +995,7 @@ export const App: React.FC = () => {
         onUpdateSettings={updateSettings}
         onDeleteAllData={() => void handleDeleteAllData()}
       />
+      )}
 
       <OutlineDrawer
         open={outlineOpen && session.doc !== null}
@@ -1127,6 +1137,21 @@ export const App: React.FC = () => {
             onClick={() => void stepLine(1)}
           >
             ↓
+          </button>
+          <button
+            type="button"
+            className={`floating-step-btn floating-peek-btn ${session.shiftRevealed ? 'is-active' : ''}`}
+            aria-label="Hold to reveal full page"
+            title="Hold to peek at the full page (Shift)"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              dispatch({ type: 'SET_SHIFT_REVEALED', revealed: true });
+            }}
+            onPointerUp={() => dispatch({ type: 'SET_SHIFT_REVEALED', revealed: false })}
+            onPointerLeave={() => dispatch({ type: 'SET_SHIFT_REVEALED', revealed: false })}
+            onPointerCancel={() => dispatch({ type: 'SET_SHIFT_REVEALED', revealed: false })}
+          >
+            Peek
           </button>
           <button
             type="button"

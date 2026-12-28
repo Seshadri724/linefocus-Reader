@@ -135,7 +135,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       <div className="toolbar-group">
         <button
           type="button"
-          className="toolbar-btn toolbar-btn-primary"
+          className="toolbar-btn toolbar-btn-primary toolbar-open-btn"
           onClick={() => inputRef.current?.click()}
         >
           Open PDF
@@ -157,7 +157,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           <>
             <button
               type="button"
-              className="toolbar-btn"
+              className="toolbar-btn toolbar-desktop-only"
               data-testid="close-doc-btn"
               onClick={onCloseDocument}
               title="Close current PDF"
@@ -169,7 +169,10 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               className={`toolbar-btn ${outlineOpen ? 'is-active' : ''}`}
               aria-pressed={outlineOpen}
               data-testid="outline-btn"
-              onClick={onToggleOutline}
+              onClick={() => {
+                setOptionsOpen(false);
+                onToggleOutline();
+              }}
               title={hasOutline ? 'Table of contents' : 'Table of contents (no bookmarks)'}
             >
               Contents
@@ -207,7 +210,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
       </div>
 
       {fileName && (
-        <div className="toolbar-group" role="search" aria-label="Search document">
+        <div className="toolbar-group toolbar-group-search toolbar-desktop-only" role="search" aria-label="Search document">
           <label className="sr-only" htmlFor="doc-search-input">
             Find text in document
           </label>
@@ -254,7 +257,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         </div>
       )}
 
-      <div className="toolbar-group" role="group" aria-label="Focus mode controls">
+      <div className="toolbar-group toolbar-desktop-only" role="group" aria-label="Focus mode controls">
         <button
           type="button"
           className={`toolbar-btn ${focusEnabled && !manualRulerEnabled ? 'is-active' : ''}`}
@@ -291,8 +294,8 @@ export const Toolbar: React.FC<ToolbarProps> = ({
         </button>
       </div>
 
-      <div className="toolbar-group" role="group" aria-label="Display settings">
-        <label className="toolbar-slider-label">
+      <div className="toolbar-group toolbar-group-display" role="group" aria-label="Display settings">
+        <label className="toolbar-slider-label toolbar-desktop-only">
           <span>Dim</span>
           <input
             type="range"
@@ -305,13 +308,13 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           />
         </label>
 
-        <div className="toolbar-zoom" role="group" aria-label="Zoom controls">
+        <div className="toolbar-zoom toolbar-desktop-only" role="group" aria-label="Zoom controls">
           <button
             type="button"
             className="toolbar-btn"
             aria-label="Zoom out"
             onClick={() =>
-              onChangeZoom(Math.max(0.6, Math.round((zoom - 0.15) * 100) / 100))
+              onChangeZoom(Math.max(0.4, Math.round((zoom - 0.15) * 100) / 100))
             }
           >
             −
@@ -356,7 +359,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           </button>
         </div>
 
-        <label className="toolbar-select-label">
+        <label className="toolbar-select-label toolbar-desktop-only">
           <span className="sr-only">Color theme</span>
           <select
             aria-label="Color theme"
@@ -387,6 +390,143 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               role="dialog"
               aria-label="Reading options"
             >
+              <div className="mobile-sheet-header">
+                <strong>Controls &amp; Options</strong>
+                <button
+                  type="button"
+                  className="toolbar-btn"
+                  onClick={() => setOptionsOpen(false)}
+                  aria-label="Close options"
+                >
+                  Done
+                </button>
+              </div>
+              <div className="mobile-sheet-controls">
+                {fileName && (
+                  <div className="mobile-control-row" role="search" aria-label="Search document">
+                    <input
+                      type="search"
+                      placeholder="Find text…"
+                      value={searchQuery}
+                      onChange={(e) => onSearchQueryChange(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          onSearchStep(e.shiftKey ? -1 : 1);
+                        }
+                      }}
+                      className="toolbar-search-input mobile-search-input"
+                    />
+                    {searchQuery.trim().length > 0 && (
+                      <>
+                        <span className="toolbar-page-counter">
+                          {searchProgress ??
+                            (searchMatchCount > 0
+                              ? `${searchMatchIndex + 1}/${searchMatchCount}`
+                              : '0/0')}
+                        </span>
+                        <button type="button" className="toolbar-btn" aria-label="Previous match" onClick={() => onSearchStep(-1)}>↑</button>
+                        <button type="button" className="toolbar-btn" aria-label="Next match" onClick={() => onSearchStep(1)}>↓</button>
+                      </>
+                    )}
+                  </div>
+                )}
+                <div className="mobile-control-row">
+                  <button
+                    type="button"
+                    className={`toolbar-btn ${focusEnabled && !manualRulerEnabled ? 'is-active' : ''}`}
+                    aria-pressed={focusEnabled && !manualRulerEnabled}
+                    onClick={onToggleFocus}
+                  >
+                    Focus
+                  </button>
+                  <div className="toolbar-segmented" role="group" aria-label="Clear lines">
+                    {([1, 3, 5] as const).map((count) => (
+                      <button
+                        key={count}
+                        type="button"
+                        className={`toolbar-seg-btn ${settings.clearLines === count ? 'is-active' : ''}`}
+                        aria-pressed={settings.clearLines === count}
+                        onClick={() => onChangeClearLines(count)}
+                      >
+                        {count}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className={`toolbar-btn ${manualRulerEnabled ? 'is-active' : ''}`}
+                    aria-pressed={manualRulerEnabled}
+                    onClick={onToggleManualRuler}
+                  >
+                    Ruler
+                  </button>
+                </div>
+                <div className="mobile-control-row">
+                  <button
+                    type="button"
+                    className="toolbar-btn"
+                    onClick={() => onChangeZoom(Math.max(0.4, Math.round((zoom - 0.15) * 100) / 100))}
+                  >
+                    −
+                  </button>
+                  <span className="toolbar-zoom-val">{Math.round(zoom * 100)}%</span>
+                  <button
+                    type="button"
+                    className="toolbar-btn"
+                    onClick={() => onChangeZoom(Math.min(2.5, Math.round((zoom + 0.15) * 100) / 100))}
+                  >
+                    +
+                  </button>
+                  <button type="button" className="toolbar-btn" onClick={onFitWidth}>Fit W</button>
+                  <button type="button" className="toolbar-btn" onClick={onCropMargins}>Crop</button>
+                </div>
+                <label className="option-toggle">
+                  <span>Dim ({Math.round(settings.dimmingStrength * 100)}%)</span>
+                  <input
+                    type="range"
+                    min={0.25}
+                    max={0.9}
+                    step={0.05}
+                    value={settings.dimmingStrength}
+                    onChange={(e) => onChangeDimming(parseFloat(e.target.value))}
+                  />
+                </label>
+                <div className="mobile-control-row">
+                  <button
+                    type="button"
+                    className="toolbar-btn"
+                    onClick={() => {
+                      setOptionsOpen(false);
+                      onCloseDocument();
+                    }}
+                  >
+                    Close PDF
+                  </button>
+                  <button
+                    type="button"
+                    className="toolbar-btn"
+                    onClick={() => {
+                      setOptionsOpen(false);
+                      inputRef.current?.click();
+                    }}
+                  >
+                    Open another PDF
+                  </button>
+                </div>
+                <label className="option-toggle">
+                  <span>Theme</span>
+                  <select
+                    value={settings.theme}
+                    onChange={(e) => onChangeTheme(e.target.value as ThemeMode)}
+                  >
+                    <option value="light">Light</option>
+                    <option value="sepia">Sepia</option>
+                    <option value="dark">Dark</option>
+                    <option value="high-contrast">High Contrast</option>
+                  </select>
+                </label>
+              </div>
               <label className="option-toggle">
                 <span>Focus style</span>
                 <select

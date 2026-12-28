@@ -142,7 +142,7 @@ export function sessionReducer(
     case 'SET_ZOOM':
       return {
         ...state,
-        zoom: Math.min(2.5, Math.max(0.6, Math.round(action.zoom * 100) / 100)),
+        zoom: Math.min(2.5, Math.max(0.4, Math.round(action.zoom * 100) / 100)),
       };
     case 'TOGGLE_FOCUS': {
       if (state.manualRulerEnabled) {

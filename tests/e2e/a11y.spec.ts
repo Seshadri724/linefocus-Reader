@@ -37,5 +37,48 @@ test.describe('WCAG 2.2 AA Accessibility & Responsive Audit', () => {
     await page.getByTestId('try-sample-btn').click();
     await expect(page.getByTestId('page-counter')).toHaveText('Page 1 / 4');
     await expect(page.getByTestId('focus-overlay')).toBeVisible();
+
+    // Ensure document does not overflow horizontally and compact toolbar fits cleanly
+    const layout = await page.evaluate(() => {
+      const g = globalThis as unknown as {
+        innerWidth: number;
+        document: {
+          documentElement: { scrollWidth: number };
+          querySelector: (s: string) => { getBoundingClientRect: () => { width: number; height: number } } | null;
+          querySelectorAll: (s: string) => ArrayLike<{
+            textContent: string | null;
+            id: string;
+            getAttribute: (n: string) => string | null;
+            getBoundingClientRect: () => { left: number; right: number; width: number; height: number };
+          }>;
+        };
+      };
+      const tb = g.document.querySelector('.reader-toolbar')?.getBoundingClientRect();
+      const pg = g.document.querySelector('.pdf-page-shell')?.getBoundingClientRect();
+      const offscreen: string[] = [];
+      const controls = g.document.querySelectorAll('.reader-toolbar button, .reader-toolbar input, .reader-toolbar select');
+      for (let i = 0; i < controls.length; i++) {
+        const el = controls[i]!;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (r.right > g.innerWidth + 1 || r.left < -1) {
+          offscreen.push(el.textContent?.trim() || el.getAttribute('aria-label') || el.id);
+        }
+      }
+      return {
+        docOverflow: g.document.documentElement.scrollWidth > g.innerWidth,
+        toolbarH: tb ? Math.round(tb.height) : 0,
+        pageW: pg ? Math.round(pg.width) : 0,
+        offscreen,
+      };
+    });
+    expect(layout.docOverflow).toBe(false);
+    expect(layout.offscreen).toEqual([]);
+    expect(layout.toolbarH).toBeLessThanOrEqual(80);
+    expect(layout.pageW).toBeLessThanOrEqual(375);
+
+    // Options bottom sheet must be reachable and open cleanly on mobile
+    await page.getByRole('button', { name: 'Options' }).click();
+    await expect(page.locator('#reader-options-popover')).toBeVisible();
   });
 });
