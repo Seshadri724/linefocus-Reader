@@ -57,8 +57,9 @@ function findVerticalValleys(
   const bins = new Uint16Array(binCount);
 
   for (const f of fragments) {
-    // Ignore full-width spanning barriers during valley search
-    if (f.width >= spanWidth * 0.55) continue;
+    // Ignore truly full-width spanning barriers (>= 72% page width) during valley search,
+    // while keeping wide main columns in asymmetric sidebar + main layouts (~55-68%).
+    if (f.width >= spanWidth * 0.72) continue;
     const b0 = Math.max(0, Math.floor((f.x - minX) / res));
     const b1 = Math.min(binCount - 1, Math.ceil((f.x + f.width - minX) / res));
     for (let b = b0; b <= b1; b++) {
@@ -107,17 +108,17 @@ function findVerticalValleys(
     const cRight = edges[i + 1]!;
     const count = fragments.filter((f) => {
       const cx = f.x + f.width / 2;
-      return f.width < spanWidth * 0.55 && cx >= cLeft && cx < cRight;
+      return f.width < spanWidth * 0.72 && cx >= cLeft && cx < cRight;
     }).length;
     if (count < 3) {
       // Drop weak split and retry with single best valley if we had 2
       if (chosen.length === 2) {
         const single = valleys[0]!.mid;
         const lCount = fragments.filter(
-          (f) => f.width < spanWidth * 0.55 && f.x + f.width / 2 < single,
+          (f) => f.width < spanWidth * 0.72 && f.x + f.width / 2 < single,
         ).length;
         const rCount = fragments.filter(
-          (f) => f.width < spanWidth * 0.55 && f.x + f.width / 2 >= single,
+          (f) => f.width < spanWidth * 0.72 && f.x + f.width / 2 >= single,
         ).length;
         return lCount >= 3 && rCount >= 3 ? [single] : [];
       }

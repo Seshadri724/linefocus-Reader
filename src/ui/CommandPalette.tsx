@@ -22,6 +22,8 @@ export interface CommandPaletteProps {
   onTogglePacer: () => void;
   onToggleReadAloud: () => void;
   onToggleManualRuler: () => void;
+  onToggleMaskNextLine: () => void;
+  onToggleTactileAudio: () => void;
   onExportBookmarks: () => void;
 }
 
@@ -50,6 +52,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onTogglePacer,
   onToggleReadAloud,
   onToggleManualRuler,
+  onToggleMaskNextLine,
+  onToggleTactileAudio,
   onExportBookmarks,
 }) => {
   const [query, setQuery] = useState('');
@@ -110,6 +114,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         hint: 'R',
         run: onToggleManualRuler,
       },
+      {
+        id: 'act-mask-next',
+        label: 'Toggle Active-Recall Mask Next Line',
+        group: 'Action',
+        hint: 'M',
+        run: onToggleMaskNextLine,
+      },
+      {
+        id: 'act-tactile-audio',
+        label: 'Toggle Tactile Paper Micro-Tick Audio',
+        group: 'Action',
+        run: onToggleTactileAudio,
+      },
     ];
 
     if (bookmarks.length > 0) {
@@ -150,6 +167,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onTogglePacer,
     onToggleReadAloud,
     onToggleManualRuler,
+    onToggleMaskNextLine,
+    onToggleTactileAudio,
     onExportBookmarks,
     onJumpToPage,
     onJumpToLine,

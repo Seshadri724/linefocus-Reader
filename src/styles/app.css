@@ -963,3 +963,441 @@ body,
 .pdf-page-canvas-none {
   filter: none;
 }
+
+/* --- Perceptual Physics & Human-Psychology Interactive Layer --- */
+
+.focus-overlay-layer {
+  transform: translateY(var(--elastic-offset-y, 0px));
+  transition: transform 80ms ease-out;
+  will-change: transform;
+}
+
+.focus-overlay-layer.is-rapid .focus-scrim,
+.focus-overlay-layer.is-rapid .focus-window-frame,
+.focus-overlay-layer.is-rapid .focus-active-tick,
+.focus-overlay-layer.is-rapid .focus-scrim-parafoveal,
+.focus-overlay-layer.is-rapid .focus-highlight-band,
+.focus-overlay-layer.is-rapid .focus-underline-bar {
+  transition-duration: 0ms !important;
+}
+
+/* Spring-damped glide timing (90ms normal, 130ms paragraph detent) */
+.focus-scrim,
+.focus-window-frame,
+.focus-scrim-parafoveal,
+.focus-highlight-band,
+.focus-underline-bar {
+  transition:
+    top var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    height var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 110ms ease;
+}
+
+.focus-scrim-side {
+  position: absolute;
+  background: var(--scrim-color, rgb(var(--scrim-rgb, 20, 22, 21)));
+  transition:
+    top var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    height var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 110ms ease;
+}
+
+/* Asymmetric Parafoveal Look-Ahead Band (line N+1 gently dimmed) */
+.focus-scrim-parafoveal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--scrim-color, rgb(var(--scrim-rgb, 20, 22, 21)));
+  pointer-events: none;
+}
+
+/* Return-Sweep Anchor Pulse & Paragraph Breath-Mark Detent */
+.focus-active-tick {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent-tick, var(--accent));
+  transition:
+    top var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    height var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 110ms ease,
+    background-color 180ms ease;
+  animation: returnSweepPulse 185ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+.focus-active-tick.is-paragraph-start {
+  width: 4px;
+  box-shadow: 0 0 8px var(--accent-soft, rgba(180, 83, 9, 0.25));
+}
+
+@keyframes returnSweepPulse {
+  0% {
+    transform: scaleY(0.65) scaleX(1.9);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1.06) scaleX(1.3);
+    opacity: 0.96;
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.9;
+  }
+}
+
+/* "Cooling Ink" fade trail over recently exited lines */
+.focus-cooling-trail {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+  background: var(--bg-app, #eeece6);
+  mix-blend-mode: lighten;
+  opacity: 0.34;
+  animation: coolingInkFade 1200ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+[data-theme='dark'] .focus-cooling-trail,
+[data-theme='high-contrast'] .focus-cooling-trail {
+  background: rgba(255, 255, 255, 0.22);
+  mix-blend-mode: screen;
+}
+
+@keyframes coolingInkFade {
+  0% {
+    opacity: 0.36;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Passive "Drift Guard": subtle ~3% breathing pulse when idle > 2.5x expected dwell */
+.focus-active-tick.is-drifting {
+  animation: driftBreath 2.6s ease-in-out infinite;
+}
+
+.focus-window-frame.is-drifting,
+.focus-highlight-band.is-drifting,
+.focus-underline-bar.is-drifting {
+  animation: driftFrameBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes driftBreath {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.8);
+  }
+}
+
+@keyframes driftFrameBreath {
+  0%, 100% {
+    border-top-color: rgba(128, 128, 128, 0.18);
+    border-bottom-color: rgba(128, 128, 128, 0.18);
+  }
+  50% {
+    border-top-color: var(--accent-tick, var(--accent));
+    border-bottom-color: var(--accent-tick, var(--accent));
+  }
+}
+
+/* Structural "Squint" Peek while holding Shift */
+.focus-squint-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  animation: squintFadeIn 110ms ease-out;
+}
+
+@keyframes squintFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.focus-squint-heading {
+  position: absolute;
+  border-radius: 4px;
+  background: var(--accent-soft, rgba(180, 83, 9, 0.14));
+  border-left: 3px solid var(--accent-tick, var(--accent));
+}
+
+.focus-squint-para {
+  position: absolute;
+  border-radius: 2px;
+  background: var(--accent-tick, var(--accent));
+  opacity: 0.42;
+}
+
+.focus-squint-block {
+  position: absolute;
+  border-radius: 2px;
+  background: var(--focus-ring, #1d4ed8);
+  opacity: 0.35;
+}
+
+/* Active-Recall "Mask Next Line" Study Mode */
+.focus-recall-mask {
+  position: absolute;
+  pointer-events: none;
+  z-index: 11;
+  border-radius: 4px;
+  backdrop-filter: blur(5.5px);
+  -webkit-backdrop-filter: blur(5.5px);
+  background: rgba(238, 236, 230, 0.56);
+  border: 1px dashed var(--border-strong, rgba(25, 28, 26, 0.2));
+  transition:
+    top var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1),
+    height var(--focus-glide-ms, 90ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] .focus-recall-mask,
+[data-theme='high-contrast'] .focus-recall-mask {
+  background: rgba(18, 20, 19, 0.62);
+}
+
+/* Line-Sweep Read-Along Cursor (WPM Pacer / Web Speech) */
+.focus-line-sweep {
+  position: absolute;
+  pointer-events: none;
+  z-index: 11;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.focus-line-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--accent-soft, rgba(180, 83, 9, 0.16)) 0%,
+    var(--accent-soft, rgba(180, 83, 9, 0.16)) 88%,
+    rgba(180, 83, 9, 0.34) 98%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: lineSweepProgress var(--sweep-duration, 2400ms) linear forwards;
+}
+
+@keyframes lineSweepProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Directly Grabbable Focus Blind Handles */
+.focus-blind-handle {
+  position: absolute;
+  height: 10px;
+  pointer-events: auto;
+  cursor: ns-resize;
+  z-index: 14;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+
+.focus-blind-handle:hover,
+.focus-blind-handle.is-dragging {
+  background: var(--accent-soft, rgba(180, 83, 9, 0.16));
+}
+
+.focus-blind-handle:hover::after,
+.focus-blind-handle.is-dragging::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-tick, var(--accent));
+}
+
+/* Ambient 2px "Minutes Left" Edge Ribbon + Hairline Heat-Ghosts */
+.ambient-edge-ribbon {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.ambient-edge-track {
+  position: relative;
+  width: 2.5px;
+  height: 100%;
+  background: var(--border-subtle);
+  pointer-events: auto;
+  transition: width 150ms ease;
+}
+
+.ambient-edge-ribbon:hover .ambient-edge-track {
+  width: 5px;
+}
+
+.ambient-edge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent-tick, var(--accent));
+  opacity: 0.7;
+  transition: height 220ms ease-out;
+}
+
+.ambient-heat-ghost {
+  position: absolute;
+  left: -3px;
+  right: -1px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: var(--accent-tick, var(--accent));
+  opacity: 0.42;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 150ms ease, left 150ms ease;
+}
+
+.ambient-heat-ghost:hover {
+  opacity: 1;
+  left: -6px;
+}
+
+.ambient-eta-pill {
+  position: fixed;
+  top: 4.25rem;
+  right: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.ambient-edge-ribbon:hover .ambient-eta-pill {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* "Finger-in-the-Book" Floating Dog-Ear Return Anchor Tab */
+.anchor-return-tab {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 39;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  box-shadow: var(--shadow-pill);
+  overflow: hidden;
+  animation: anchorSlideIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes anchorSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anchor-return-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.anchor-return-btn:hover {
+  background: var(--bg-control);
+}
+
+.anchor-return-icon {
+  color: var(--accent-tick, var(--accent));
+  font-size: 0.9rem;
+}
+
+.anchor-return-kbd {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.68rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.anchor-dismiss-btn {
+  padding: 0.45rem 0.65rem 0.45rem 0.25rem;
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.anchor-dismiss-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-control);
+}
+
+/* Respect user reduced-motion preference across all perceptual animations */
+@media (prefers-reduced-motion: reduce) {
+  .focus-overlay-layer,
+  .focus-scrim,
+  .focus-scrim-side,
+  .focus-scrim-parafoveal,
+  .focus-window-frame,
+  .focus-active-tick,
+  .focus-highlight-band,
+  .focus-underline-bar,
+  .focus-recall-mask,
+  .ambient-edge-fill,
+  .anchor-return-tab {
+    transition-duration: 0ms !important;
+    animation: none !important;
+  }
+  .focus-cooling-trail {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .focus-line-sweep::after {
+    animation: none !important;
+    transform: scaleX(1) !important;
+    opacity: 0.25;
+  }
+}

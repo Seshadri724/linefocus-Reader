@@ -18,6 +18,22 @@ export interface LineBookmark {
   createdAt: number;
 }
 
+export interface ReturnAnchor {
+  pageNumber: number;
+  lineIndex: number;
+  snippet: string;
+  createdAt: number;
+}
+
+export interface HeatSpot {
+  key: string;
+  pageNumber: number;
+  lineIndex: number;
+  progressRatio: number;
+  text: string;
+  score: number;
+}
+
 export interface GlobalSettings {
   theme: ThemeMode;
   dimmingStrength: number;
@@ -32,6 +48,11 @@ export interface GlobalSettings {
   wheelStepsLine: boolean;
   followCursor: boolean;
   onboardingDismissed: boolean;
+  parafovealLookahead: boolean;
+  coolingTrail: boolean;
+  driftGuard: boolean;
+  maskNextLine: boolean;
+  tactileAudio: boolean;
 }
 
 export interface DocumentReadingState {
@@ -88,4 +109,9 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
   wheelStepsLine: false,
   followCursor: false,
   onboardingDismissed: false,
+  parafovealLookahead: true,
+  coolingTrail: true,
+  driftGuard: true,
+  maskNextLine: false,
+  tactileAudio: false,
 };

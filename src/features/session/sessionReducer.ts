@@ -145,11 +145,18 @@ export function sessionReducer(
         zoom: Math.min(2.5, Math.max(0.6, Math.round(action.zoom * 100) / 100)),
       };
     case 'TOGGLE_FOCUS': {
+      if (state.manualRulerEnabled) {
+        return {
+          ...state,
+          manualRulerEnabled: false,
+          manualRulerPages: state.manualRulerPages.filter((p) => p !== state.activePage),
+          focusEnabled: true,
+          announcement: `Line focus restored for page ${state.activePage}.`,
+        };
+      }
       const next = !state.focusEnabled;
       return {
         ...state,
-        manualRulerEnabled: false,
-    manualRulerPages: [],
         focusEnabled: next,
         announcement: next ? 'Line focus enabled.' : 'Line focus disabled.',
       };

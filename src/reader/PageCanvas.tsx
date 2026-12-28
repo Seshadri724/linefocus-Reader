@@ -25,6 +25,15 @@ export interface PageCanvasProps {
   debugEnabled: boolean;
   themePageCanvas: boolean;
   darkCanvasMode: DarkCanvasMode;
+  parafovealLookahead?: boolean;
+  coolingTrail?: boolean;
+  driftGuardActive?: boolean;
+  maskNextLine?: boolean;
+  isRapidStepping?: boolean;
+  stepToken?: number;
+  sweepDurationMs?: number | null;
+  elasticOffsetPx?: number;
+  onChangeClearLines?: (count: ClearLinesCount) => void;
   highlightedLineIndices: ReadonlySet<number>;
   onJumpToLine: (pageNumber: number, lineIndex: number) => void;
 }
@@ -71,6 +80,15 @@ export const PageCanvas: React.FC<PageCanvasProps> = ({
   debugEnabled,
   themePageCanvas,
   darkCanvasMode,
+  parafovealLookahead = true,
+  coolingTrail = true,
+  driftGuardActive = false,
+  maskNextLine = false,
+  isRapidStepping = false,
+  stepToken = 0,
+  sweepDurationMs = null,
+  elasticOffsetPx = 0,
+  onChangeClearLines,
   highlightedLineIndices,
   onJumpToLine,
 }) => {
@@ -232,12 +250,21 @@ export const PageCanvas: React.FC<PageCanvasProps> = ({
           clearLines={clearLines}
           focusStyle={focusStyle}
           rulerTint={rulerTint}
-              keepBlocksTogether={keepBlocksTogether}
+          keepBlocksTogether={keepBlocksTogether}
+          parafovealLookahead={parafovealLookahead}
+          coolingTrail={coolingTrail}
+          driftGuardActive={isActivePage && driftGuardActive}
+          maskNextLine={isActivePage && maskNextLine}
+          isRapidStepping={isRapidStepping}
+          stepToken={isActivePage ? stepToken : 0}
+          sweepDurationMs={isActivePage ? sweepDurationMs : null}
+          elasticOffsetPx={isActivePage ? elasticOffsetPx : 0}
           scale={zoom}
           pageWidthPx={widthPx}
           pageHeightPx={heightPx}
           dimmingStrength={dimmingStrength}
           revealed={shiftRevealed}
+          onChangeClearLines={isActivePage ? onChangeClearLines : undefined}
         />
       )}
       {debugEnabled && layout && (

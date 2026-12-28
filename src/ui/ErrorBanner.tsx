@@ -6,10 +6,7 @@ export interface ErrorBannerProps {
   advisoryMessage: string | null;
   storageWarning: string | null;
   showManualRulerAction: boolean;
-  showOcrAction?: boolean;
-  ocrProgress?: number | null;
   onEnableManualRuler: () => void;
-  onRunLocalOcr?: () => void;
   onDismissError: () => void;
   onDismissAdvisory: () => void;
   onDismissStorageWarning?: () => void;
@@ -20,10 +17,7 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   advisoryMessage,
   storageWarning,
   showManualRulerAction,
-  showOcrAction = false,
-  ocrProgress = null,
   onEnableManualRuler,
-  onRunLocalOcr,
   onDismissError,
   onDismissAdvisory,
   onDismissStorageWarning,
@@ -52,16 +46,6 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
         <div className="banner banner-advisory" role="status" data-testid="advisory-banner">
           <span>{advisoryMessage}</span>
           <div className="banner-actions">
-            {showOcrAction && onRunLocalOcr && (
-              <button
-                type="button"
-                className="banner-btn banner-btn-primary"
-                disabled={ocrProgress !== null}
-                onClick={onRunLocalOcr}
-              >
-                {ocrProgress !== null ? `Local OCR… ${ocrProgress}%` : 'Run Local OCR'}
-              </button>
-            )}
             {showManualRulerAction && (
               <button
                 type="button"

@@ -419,6 +419,56 @@ export const Toolbar: React.FC<ToolbarProps> = ({
               <label className="option-toggle">
                 <input
                   type="checkbox"
+                  checked={settings.parafovealLookahead}
+                  onChange={(e) =>
+                    onUpdateSettings({ parafovealLookahead: e.target.checked })
+                  }
+                />
+                <span>Parafoveal look-ahead (next line softer)</span>
+              </label>
+              <label className="option-toggle">
+                <input
+                  type="checkbox"
+                  checked={settings.coolingTrail}
+                  onChange={(e) =>
+                    onUpdateSettings({ coolingTrail: e.target.checked })
+                  }
+                />
+                <span>Cooling ink fade trail</span>
+              </label>
+              <label className="option-toggle">
+                <input
+                  type="checkbox"
+                  checked={settings.driftGuard}
+                  onChange={(e) =>
+                    onUpdateSettings({ driftGuard: e.target.checked })
+                  }
+                />
+                <span>Passive drift guard (idle pulse)</span>
+              </label>
+              <label className="option-toggle">
+                <input
+                  type="checkbox"
+                  checked={settings.maskNextLine}
+                  onChange={(e) =>
+                    onUpdateSettings({ maskNextLine: e.target.checked })
+                  }
+                />
+                <span>Active-recall: mask next line (M)</span>
+              </label>
+              <label className="option-toggle">
+                <input
+                  type="checkbox"
+                  checked={settings.tactileAudio}
+                  onChange={(e) =>
+                    onUpdateSettings({ tactileAudio: e.target.checked })
+                  }
+                />
+                <span>Tactile paper micro-tick audio</span>
+              </label>
+              <label className="option-toggle">
+                <input
+                  type="checkbox"
                   checked={settings.keepBlocksTogether}
                   onChange={(e) =>
                     onUpdateSettings({ keepBlocksTogether: e.target.checked })

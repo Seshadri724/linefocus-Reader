@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { PageLayout } from '../types/layout.ts';
 import type { ClearLinesCount, DarkCanvasMode, FocusStyle, RulerTint } from '../types/reader.ts';
@@ -15,6 +15,13 @@ export interface ReaderViewProps {
   focusStyle: FocusStyle;
   rulerTint: RulerTint;
   keepBlocksTogether: boolean;
+  parafovealLookahead: boolean;
+  coolingTrail: boolean;
+  driftGuardActive: boolean;
+  maskNextLine: boolean;
+  isRapidStepping: boolean;
+  stepToken: number;
+  sweepDurationMs: number | null;
   manualRulerEnabled: boolean;
   wheelStepsLine: boolean;
   followCursor: boolean;
@@ -25,6 +32,7 @@ export interface ReaderViewProps {
   themePageCanvas: boolean;
   darkCanvasMode: DarkCanvasMode;
   highlightedLinesByPage: ReadonlyMap<number, ReadonlySet<number>>;
+  onChangeClearLines: (count: ClearLinesCount) => void;
   onJumpToLine: (pageNumber: number, lineIndex: number) => void;
   onStepLine: (direction: 1 | -1) => void;
 }
@@ -34,6 +42,8 @@ const CANVAS_WINDOW_RADIUS = 2;
 const DOM_WINDOW_RADIUS = 4;
 const PAGE_GAP_PX = 24;
 const RAPID_STEP_THRESHOLD_MS = 140;
+const WHEEL_DETENT_THRESHOLD = 42;
+const WHEEL_MAX_ELASTIC_PX = 5;
 
 export const ReaderView: React.FC<ReaderViewProps> = ({
   doc,
@@ -46,6 +56,13 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   focusStyle,
   rulerTint,
   keepBlocksTogether,
+  parafovealLookahead,
+  coolingTrail,
+  driftGuardActive,
+  maskNextLine,
+  isRapidStepping,
+  stepToken,
+  sweepDurationMs,
   manualRulerEnabled,
   wheelStepsLine,
   followCursor,
@@ -56,12 +73,16 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   themePageCanvas,
   darkCanvasMode,
   highlightedLinesByPage,
+  onChangeClearLines,
   onJumpToLine,
   onStepLine,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const lastWheelAt = useRef(0);
+  const wheelAccumRef = useRef(0);
+  const wheelDecayTimerRef = useRef<number | null>(null);
   const lastScrollStepAt = useRef(0);
+  const [elasticOffsetPx, setElasticOffsetPx] = useState(0);
 
   const windowStart = Math.max(1, activePage - DOM_WINDOW_RADIUS);
   const windowEnd = Math.min(pageCount, activePage + DOM_WINDOW_RADIUS);
@@ -83,20 +104,50 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || !wheelStepsLine || manualRulerEnabled) return;
+    if (!container || !wheelStepsLine || manualRulerEnabled) {
+      wheelAccumRef.current = 0;
+      setElasticOffsetPx(0);
+      return;
+    }
 
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.metaKey) return;
-      if (Math.abs(event.deltaY) < 6) return;
+      if (Math.abs(event.deltaY) < 1) return;
       event.preventDefault();
+
+      // Accumulate trackpad/wheel delta for elastic magnetic detents
+      wheelAccumRef.current += event.deltaY;
+      const clampedElastic = Math.max(
+        -WHEEL_MAX_ELASTIC_PX,
+        Math.min(WHEEL_MAX_ELASTIC_PX, (wheelAccumRef.current / WHEEL_DETENT_THRESHOLD) * WHEEL_MAX_ELASTIC_PX),
+      );
+      setElasticOffsetPx(Math.round(clampedElastic * 10) / 10);
+
+      if (wheelDecayTimerRef.current !== null) {
+        window.clearTimeout(wheelDecayTimerRef.current);
+      }
+      wheelDecayTimerRef.current = window.setTimeout(() => {
+        wheelAccumRef.current = 0;
+        setElasticOffsetPx(0);
+      }, 150);
+
       const now = performance.now();
-      if (now - lastWheelAt.current < 75) return;
-      lastWheelAt.current = now;
-      onStepLine(event.deltaY > 0 ? 1 : -1);
+      if (Math.abs(wheelAccumRef.current) >= WHEEL_DETENT_THRESHOLD && now - lastWheelAt.current >= 65) {
+        const dir: 1 | -1 = wheelAccumRef.current > 0 ? 1 : -1;
+        wheelAccumRef.current = 0;
+        lastWheelAt.current = now;
+        setElasticOffsetPx(0);
+        onStepLine(dir);
+      }
     };
 
     container.addEventListener('wheel', onWheel, { passive: false });
-    return () => container.removeEventListener('wheel', onWheel);
+    return () => {
+      container.removeEventListener('wheel', onWheel);
+      if (wheelDecayTimerRef.current !== null) {
+        window.clearTimeout(wheelDecayTimerRef.current);
+      }
+    };
   }, [wheelStepsLine, manualRulerEnabled, onStepLine]);
 
   // Prevent competing smooth-scroll animations when holding Down/Space rapidly
@@ -169,6 +220,15 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               focusStyle={focusStyle}
               rulerTint={rulerTint}
               keepBlocksTogether={keepBlocksTogether}
+              parafovealLookahead={parafovealLookahead}
+              coolingTrail={coolingTrail}
+              driftGuardActive={driftGuardActive}
+              maskNextLine={maskNextLine}
+              isRapidStepping={isRapidStepping}
+              stepToken={stepToken}
+              sweepDurationMs={sweepDurationMs}
+              elasticOffsetPx={elasticOffsetPx}
+              onChangeClearLines={onChangeClearLines}
               manualRulerEnabled={manualRulerEnabled}
               followCursor={followCursor}
               clearLines={clearLines}

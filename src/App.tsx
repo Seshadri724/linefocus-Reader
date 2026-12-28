@@ -9,7 +9,6 @@ import {
   type JobPriority,
 } from './features/worker/layoutWorkerClient.ts';
 import { findCrossLineMatches, type CrossLineMatch } from './layout/index.ts';
-import { loadCachedOcrGeometry, runLocalPageOcr } from './ocr/localOcr.ts';
 import { computeDocumentFingerprint } from './pdf/fingerprint.ts';
 import {
   destroyLoadedPdf,
@@ -21,6 +20,8 @@ import { ManualRuler } from './reader/ManualRuler.tsx';
 import { ReaderView } from './reader/ReaderView.tsx';
 import { useAutoHideChrome } from './reader/useAutoHideChrome.ts';
 import { useKeyboardShortcuts } from './reader/useKeyboardShortcuts.ts';
+import { useReadingRhythm } from './reader/useReadingRhythm.ts';
+import { useTactileAudio } from './reader/useTactileAudio.ts';
 import { readerPersistence } from './storage/settingsStore.ts';
 import {
   clearAllRecentBooks,
@@ -36,8 +37,11 @@ import {
   type LineBookmark,
   type ReaderError,
   type RecentBookMeta,
+  type ReturnAnchor,
   type ThemeMode,
 } from './types/reader.ts';
+import { AmbientEdgeRibbon } from './ui/AmbientEdgeRibbon.tsx';
+import { AnchorReturnTab } from './ui/AnchorReturnTab.tsx';
 import { EmptyState } from './ui/EmptyState.tsx';
 import { ErrorBanner } from './ui/ErrorBanner.tsx';
 import { LiveRegion } from './ui/LiveRegion.tsx';
@@ -78,6 +82,7 @@ export const App: React.FC = () => {
   const [layouts, setLayouts] = useState<Map<number, PageLayout>>(new Map());
   const layoutsRef = useRef<Map<number, PageLayout>>(new Map());
   const inFlightPages = useRef<Map<number, Promise<PageLayout | null>>>(new Map());
+  const activeDocRef = useRef<PDFDocumentProxy | null>(null);
 
   const [outline, setOutline] = useState<OutlineNode[]>([]);
   const [outlineOpen, setOutlineOpen] = useState(false);
@@ -85,13 +90,14 @@ export const App: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchMatches, setSearchMatches] = useState<CrossLineMatch[]>([]);
   const [bookmarks, setBookmarks] = useState<LineBookmark[]>([]);
+  const [returnAnchor, setReturnAnchor] = useState<ReturnAnchor | null>(null);
   const [pacerActive, setPacerActive] = useState(false);
   const [readAloudActive, setReadAloudActive] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [ocrProgress, setOcrProgress] = useState<number | null>(null);
   const [searchMatchIndex, setSearchMatchIndex] = useState(0);
   const [searchProgress, setSearchProgress] = useState<string | null>(null);
   const searchGenerationRef = useRef(0);
+  const { playTick } = useTactileAudio(settings.tactileAudio);
 
   const { chromeVisible, showChrome, hideChromeForReading } = useAutoHideChrome(
     session.doc !== null,
@@ -126,20 +132,23 @@ export const App: React.FC = () => {
       const existingPromise = inFlightPages.current.get(pageNum);
       if (existingPromise) return existingPromise;
 
-      const jobPromise = (async () => {
+      let jobPromise: Promise<PageLayout | null> | null = null;
+      jobPromise = (async () => {
         try {
           const page = await doc.getPage(pageNum);
-          let geometry = await extractPageGeometry(page, pageNum);
-          if (geometry.items.length === 0 && session.fingerprint) {
-            const cachedOcr = await loadCachedOcrGeometry(session.fingerprint, pageNum);
-            if (cachedOcr) geometry = cachedOcr;
-          }
+          const geometry = await extractPageGeometry(page, pageNum);
           const layout = await layoutWorkerClient.detect(geometry, priority);
+          // Discard results if the user switched/closed the document while in flight
+          if (activeDocRef.current !== null && activeDocRef.current !== doc) {
+            return null;
+          }
           layoutsRef.current.set(pageNum, layout);
           setLayouts(new Map(layoutsRef.current));
           return layout;
         } finally {
-          inFlightPages.current.delete(pageNum);
+          if (jobPromise && inFlightPages.current.get(pageNum) === jobPromise) {
+            inFlightPages.current.delete(pageNum);
+          }
         }
       })();
 
@@ -214,6 +223,7 @@ export const App: React.FC = () => {
           await destroyLoadedPdf(prevLoadingTask, prevDoc);
         }
 
+        activeDocRef.current = loaded.doc;
         layoutsRef.current = new Map();
         rawPageTextCacheRef.current = new Map();
         inFlightPages.current.clear();
@@ -225,6 +235,7 @@ export const App: React.FC = () => {
         setSearchMatchIndex(0);
         setSearchProgress(null);
         setBookmarks(saved?.bookmarks ?? []);
+        setReturnAnchor(null);
 
         const startPage = Math.min(
           loaded.pageCount,
@@ -308,6 +319,7 @@ export const App: React.FC = () => {
     layoutWorkerClient.cancelPending(false);
     const prevLoadingTask = session.loadingTask;
     const prevDoc = session.doc;
+    activeDocRef.current = null;
     layoutsRef.current = new Map();
     rawPageTextCacheRef.current = new Map();
     inFlightPages.current.clear();
@@ -319,6 +331,7 @@ export const App: React.FC = () => {
     setSearchMatchIndex(0);
     setSearchProgress(null);
     setBookmarks([]);
+    setReturnAnchor(null);
     setPacerActive(false);
     setReadAloudActive(false);
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -329,7 +342,7 @@ export const App: React.FC = () => {
   const handleOpenSample = useCallback(async () => {
     dispatch({ type: 'LOAD_START' });
     try {
-      const res = await fetch('/samples/on-attentive-reading.pdf');
+      const res = await fetch(`${import.meta.env.BASE_URL}samples/on-attentive-reading.pdf`);
       if (!res.ok) throw new Error('Sample PDF unavailable');
       const blob = await res.blob();
       await handleOpenFile(
@@ -348,14 +361,46 @@ export const App: React.FC = () => {
     }
   }, [handleOpenFile]);
 
+  const saveReturnAnchor = useCallback(
+    (targetPage: number, targetLine: number, force = false) => {
+      if (!session.doc) return;
+      const lineDist = Math.abs(targetLine - session.activeLineIndex);
+      if (!force && targetPage === session.activePage && lineDist < 5) return;
+      if (targetPage === session.activePage && targetLine === session.activeLineIndex) return;
+      const curLayout = layoutsRef.current.get(session.activePage);
+      const curLine = curLayout?.lines[session.activeLineIndex];
+      setReturnAnchor({
+        pageNumber: session.activePage,
+        lineIndex: session.activeLineIndex,
+        snippet: (curLine?.text ?? '').slice(0, 60),
+        createdAt: Date.now(),
+      });
+    },
+    [session.doc, session.activePage, session.activeLineIndex],
+  );
+
+  const handleReturnToAnchor = useCallback(() => {
+    if (!returnAnchor || !session.doc) return;
+    playTick('anchor');
+    dispatch({
+      type: 'SET_POSITION',
+      pageNumber: returnAnchor.pageNumber,
+      lineIndex: returnAnchor.lineIndex,
+      announcement: `Returned to page ${returnAnchor.pageNumber}, line ${returnAnchor.lineIndex + 1}.`,
+    });
+    setReturnAnchor(null);
+  }, [returnAnchor, session.doc, playTick]);
+
   const handleJumpToPage = useCallback(
     async (pageNumber: number) => {
       if (!session.doc) return;
       const clamped = Math.min(session.doc.numPages, Math.max(1, pageNumber));
+      saveReturnAnchor(clamped, 0, clamped !== session.activePage);
       const layout = await ensurePageLayout(session.doc, clamped, 'high');
       const nav = layout
         ? getNavigableIndices(layout, settings.skipMarginalia)
         : [];
+      playTick('page');
       dispatch({
         type: 'SET_POSITION',
         pageNumber: clamped,
@@ -363,7 +408,7 @@ export const App: React.FC = () => {
         announcement: `Jumped to page ${clamped} of ${session.doc.numPages}.`,
       });
     },
-    [session.doc, ensurePageLayout, settings.skipMarginalia],
+    [session.doc, session.activePage, saveReturnAnchor, ensurePageLayout, settings.skipMarginalia, playTick],
   );
 
   // Debounced, cancellable full-document search with fast raw-text pre-filtering
@@ -437,6 +482,7 @@ export const App: React.FC = () => {
       setSearchMatchIndex(nextIdx);
       const match = searchMatches[nextIdx];
       if (match) {
+        saveReturnAnchor(match.pageNumber, match.lineIndex, true);
         dispatch({
           type: 'SET_POSITION',
           pageNumber: match.pageNumber,
@@ -444,7 +490,7 @@ export const App: React.FC = () => {
         });
       }
     },
-    [searchMatches, searchMatchIndex],
+    [searchMatches, searchMatchIndex, saveReturnAnchor],
   );
 
   const handleFitWidth = useCallback(() => {
@@ -543,10 +589,13 @@ export const App: React.FC = () => {
         if (pos !== -1) {
           const nextPos = pos + direction;
           if (nextPos >= 0 && nextPos < nav.length) {
+            const targetIdx = nav[nextPos]!;
+            const targetLine = currentLayout.lines[targetIdx];
+            playTick(targetLine?.startsParagraph ? 'paragraph' : 'line');
             dispatch({
               type: 'SET_POSITION',
               pageNumber: session.activePage,
-              lineIndex: nav[nextPos]!,
+              lineIndex: targetIdx,
             });
             return;
           }
@@ -585,6 +634,7 @@ export const App: React.FC = () => {
         const nav = getNavigableIndices(nextLayout, settings.skipMarginalia);
         const targetLine =
           direction > 0 ? (nav[0] ?? 0) : (nav[nav.length - 1] ?? 0);
+        playTick('page');
 
         dispatch({
           type: 'SET_POSITION',
@@ -742,37 +792,6 @@ export const App: React.FC = () => {
   }, [readAloudActive, session.doc, session.activePage, session.activeLineIndex, stepLine]);
 
 
-  const handleRunLocalOcr = useCallback(async () => {
-    if (!session.doc || !session.fingerprint || ocrProgress !== null) return;
-    setOcrProgress(0);
-    try {
-      const page = await session.doc.getPage(session.activePage);
-      const ocrGeo = await runLocalPageOcr(
-        page,
-        session.activePage,
-        session.fingerprint,
-        (pct) => setOcrProgress(pct),
-      );
-      const layout = await layoutWorkerClient.detect(ocrGeo, 'high');
-      layoutsRef.current.set(session.activePage, layout);
-      setLayouts(new Map(layoutsRef.current));
-      const nav = getNavigableIndices(layout, settings.skipMarginalia);
-      dispatch({
-        type: 'SET_POSITION',
-        pageNumber: session.activePage,
-        lineIndex: nav[0] ?? 0,
-        announcement: `Local OCR completed on page ${session.activePage}: ${layout.lines.length} lines detected.`,
-      });
-    } catch {
-      dispatch({
-        type: 'ANNOUNCE',
-        message: 'Local OCR could not run on this page. Use the Manual Ruler instead.',
-      });
-    } finally {
-      setOcrProgress(null);
-    }
-  }, [session.doc, session.fingerprint, session.activePage, ocrProgress, settings.skipMarginalia]);
-
   const handleApplyProfile = useCallback(
     (profile: 'deep-study' | 'skim' | 'night') => {
       if (profile === 'deep-study') {
@@ -812,6 +831,16 @@ export const App: React.FC = () => {
       onPrevParagraph: () => void stepParagraph(-1),
       onToggleFocus: () => dispatch({ type: 'TOGGLE_FOCUS' }),
       onToggleManualRuler: () => dispatch({ type: 'TOGGLE_MANUAL_RULER' }),
+      onToggleMaskNextLine: () => {
+        updateSettings({ maskNextLine: !settings.maskNextLine });
+        dispatch({
+          type: 'ANNOUNCE',
+          message: !settings.maskNextLine
+            ? 'Active-recall mask enabled for next line.'
+            : 'Active-recall mask disabled.',
+        });
+      },
+      onReturnToAnchor: handleReturnToAnchor,
       onBookmarkLine: handleBookmarkLine,
       onTogglePacer: () => {
         setReadAloudActive(false);
@@ -856,6 +885,8 @@ export const App: React.FC = () => {
       stepLine,
       stepParagraph,
       handleBookmarkLine,
+      handleReturnToAnchor,
+      settings.maskNextLine,
       updateSettings,
       hideChromeForReading,
       showChrome,
@@ -865,6 +896,28 @@ export const App: React.FC = () => {
   useKeyboardShortcuts(shortcutHandlers);
 
   const activeLayout = layouts.get(session.activePage) ?? null;
+  const activeLine = activeLayout?.lines[session.activeLineIndex] ?? null;
+
+  const rhythm = useReadingRhythm({
+    enabled: session.doc !== null && !session.manualRulerEnabled,
+    documentKey: session.fingerprint,
+    pageNumber: session.activePage,
+    pageCount: session.pageCount,
+    lineIndex: session.activeLineIndex,
+    linesOnPage: Math.max(1, activeLayout?.lines.length ?? 30),
+    activeLineText: activeLine?.text ?? '',
+    driftGuardEnabled: settings.driftGuard,
+    fallbackWpm: settings.pacerWpm,
+  });
+
+  // Active sweep cursor duration (during WPM auto-pacer or local Web Speech read-along)
+  const sweepDurationMs = useMemo(() => {
+    if (!pacerActive && !readAloudActive) return null;
+    const wc = Math.max(2, (activeLine?.text ?? '').split(/\s+/).filter(Boolean).length);
+    const rateWpm = readAloudActive ? 175 : settings.pacerWpm;
+    return Math.max(450, Math.round((wc / rateWpm) * 60_000));
+  }, [pacerActive, readAloudActive, activeLine?.text, settings.pacerWpm]);
+
   const advisoryMessage =
     activeLayout &&
     !activeLayout.reliability.reliable &&
@@ -952,9 +1005,6 @@ export const App: React.FC = () => {
         advisoryMessage={advisoryMessage}
         storageWarning={storageWarning}
         showManualRulerAction={Boolean(activeLayout?.reliability.suggestManualRuler)}
-        showOcrAction={activeLayout?.reliability.reason === 'scanned'}
-        ocrProgress={ocrProgress}
-        onRunLocalOcr={() => void handleRunLocalOcr()}
         onEnableManualRuler={() =>
           dispatch({ type: 'TOGGLE_MANUAL_RULER', force: true })
         }
@@ -996,6 +1046,13 @@ export const App: React.FC = () => {
           focusStyle={settings.focusStyle}
           rulerTint={settings.rulerTint}
           keepBlocksTogether={settings.keepBlocksTogether}
+          parafovealLookahead={settings.parafovealLookahead}
+          coolingTrail={settings.coolingTrail}
+          driftGuardActive={rhythm.isDrifting}
+          maskNextLine={settings.maskNextLine}
+          isRapidStepping={rhythm.isRapidStepping}
+          stepToken={rhythm.stepToken}
+          sweepDurationMs={sweepDurationMs}
           manualRulerEnabled={session.manualRulerEnabled}
           wheelStepsLine={settings.wheelStepsLine}
           followCursor={settings.followCursor}
@@ -1006,12 +1063,33 @@ export const App: React.FC = () => {
           themePageCanvas={settings.themePageCanvas}
           darkCanvasMode={settings.darkCanvasMode}
           highlightedLinesByPage={highlightedLinesByPage}
-          onJumpToLine={(pageNumber, lineIndex) =>
-            dispatch({ type: 'SET_POSITION', pageNumber, lineIndex })
-          }
+          onChangeClearLines={(clearLines) => updateSettings({ clearLines })}
+          onJumpToLine={(pageNumber, lineIndex) => {
+            saveReturnAnchor(pageNumber, lineIndex, false);
+            dispatch({ type: 'SET_POSITION', pageNumber, lineIndex });
+          }}
           onStepLine={(dir) => void stepLine(dir)}
         />
       )}
+
+      <AmbientEdgeRibbon
+        visible={session.doc !== null}
+        progressRatio={rhythm.progressRatio}
+        minutesLeft={rhythm.estimatedMinutesLeft}
+        pageNumber={session.activePage}
+        pageCount={session.pageCount}
+        heatSpots={rhythm.heatSpots}
+        onJumpToHeatSpot={(pageNumber, lineIndex) => {
+          saveReturnAnchor(pageNumber, lineIndex, true);
+          dispatch({ type: 'SET_POSITION', pageNumber, lineIndex });
+        }}
+      />
+
+      <AnchorReturnTab
+        anchor={session.doc ? returnAnchor : null}
+        onReturn={handleReturnToAnchor}
+        onDismiss={() => setReturnAnchor(null)}
+      />
 
       <ManualRuler
         enabled={session.doc !== null && session.manualRulerEnabled}
@@ -1084,6 +1162,12 @@ export const App: React.FC = () => {
           setReadAloudActive((prev) => !prev);
         }}
         onToggleManualRuler={() => dispatch({ type: 'TOGGLE_MANUAL_RULER' })}
+        onToggleMaskNextLine={() =>
+          updateSettings({ maskNextLine: !settings.maskNextLine })
+        }
+        onToggleTactileAudio={() =>
+          updateSettings({ tactileAudio: !settings.tactileAudio })
+        }
         onExportBookmarks={handleExportBookmarks}
       />
 

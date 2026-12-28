@@ -13,4 +13,4 @@ LineFocus is built so you do not have to take our word for it. Every opened PDF 
 
 ## Deleting All Local Data
 
-Click **Clear data** in the toolbar to wipe the `linefocus-reader-db` IndexedDB store (all saved reading positions, fingerprints, and preferences) immediately.
+Click **Options → Clear all local data** in the toolbar to wipe the `linefocus-reader-db` IndexedDB store (all saved reading positions, fingerprints, bookmarks, and preferences) plus cached OPFS recent books immediately.

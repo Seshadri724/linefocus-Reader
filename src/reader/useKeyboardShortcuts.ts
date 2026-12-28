@@ -10,6 +10,8 @@ export interface KeyboardShortcutHandlers {
   onPrevParagraph: () => void;
   onToggleFocus: () => void;
   onToggleManualRuler: () => void;
+  onToggleMaskNextLine: () => void;
+  onReturnToAnchor: () => void;
   onBookmarkLine: () => void;
   onTogglePacer: () => void;
   onOpenPalette: () => void;
@@ -38,6 +40,11 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcutHandlers): void {
       if ((event.ctrlKey || event.metaKey) && (event.key === 'k' || event.key === 'K')) {
         event.preventDefault();
         handlers.onOpenPalette();
+        return;
+      }
+      if (event.altKey && event.key === 'ArrowLeft' && !isEditableTarget(event.target)) {
+        event.preventDefault();
+        handlers.onReturnToAnchor();
         return;
       }
       if (event.ctrlKey || event.metaKey || event.altKey) {
@@ -119,6 +126,17 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcutHandlers): void {
         case 'R': {
           event.preventDefault();
           handlers.onToggleManualRuler();
+          break;
+        }
+        case 'm':
+        case 'M': {
+          event.preventDefault();
+          handlers.onToggleMaskNextLine();
+          break;
+        }
+        case 'Backspace': {
+          event.preventDefault();
+          handlers.onReturnToAnchor();
           break;
         }
         case '1': {

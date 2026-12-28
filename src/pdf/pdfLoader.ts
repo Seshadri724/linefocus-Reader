@@ -140,7 +140,7 @@ export async function loadLocalPdf(file: File): Promise<LoadedPdf> {
   try {
     const loadingTask = pdfjsLib.getDocument({
       data: bytes,
-      standardFontDataUrl: '/standard_fonts/',
+      standardFontDataUrl: `${import.meta.env.BASE_URL}standard_fonts/`,
       useSystemFonts: false,
       disableAutoFetch: true,
       disableStream: false,

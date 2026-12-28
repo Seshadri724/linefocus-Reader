@@ -15,7 +15,7 @@ function localPdfJsStandardFontsPlugin(): Plugin {
   return {
     name: 'local-pdfjs-standard-fonts',
     configureServer(server) {
-      server.middlewares.use('/standard_fonts', (req, res, next) => {
+      server.middlewares.use(`${appBase}standard_fonts`, (req, res, next) => {
         if (!req.url || !existsSync(srcDir)) return next();
         const safeName = req.url.replace(/^\/+/, '').split('?')[0] ?? '';
         if (safeName.includes('..')) return next();
@@ -34,7 +34,11 @@ function localPdfJsStandardFontsPlugin(): Plugin {
   };
 }
 
+const rawBase = process.env.VITE_BASE_PATH || '/';
+const appBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
 export default defineConfig({
+  base: appBase,
   plugins: [
     react(),
     localPdfJsStandardFontsPlugin(),
@@ -48,9 +52,9 @@ export default defineConfig({
         'samples/on-attentive-reading.pdf',
       ],
       manifest: {
-        id: '/',
-        scope: '/',
-        start_url: '/',
+        id: appBase,
+        scope: appBase,
+        start_url: appBase,
         name: 'LineFocus PDF Reader',
         short_name: 'LineFocus',
         description: 'Local-only, open-source line-focus reader for single-column PDFs.',
@@ -59,7 +63,7 @@ export default defineConfig({
         display: 'standalone',
         file_handlers: [
           {
-            action: '/',
+            action: appBase,
             accept: {
               'application/pdf': ['.pdf'],
             },
@@ -89,7 +93,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2,pdf,pfb}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        navigateFallback: '/index.html',
+        navigateFallback: `${appBase}index.html`,
       },
     }),
   ],
