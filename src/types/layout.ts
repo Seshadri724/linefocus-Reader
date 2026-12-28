@@ -16,23 +16,23 @@ export interface PageGeometryInput {
   height: number;
   rotation: PageRotation;
   items: readonly RawTextItem[];
-  /** True when the PDF page operator list contains images or vector paths. */
   hasVisualContent?: boolean;
 }
 
 export interface NormalizedFragment {
   text: string;
   x: number;
-  y: number; // top in upright page space (origin top-left)
+  y: number;
   width: number;
   height: number;
-  baselineY: number; // baseline in upright page space
+  baselineY: number;
   fontSize: number;
   fontName: string;
   dir: 'ltr' | 'rtl';
 }
 
 export type LineRole = 'header' | 'heading' | 'body' | 'footnote' | 'footer';
+export type LineColumn = 'full' | 'left' | 'center' | 'right';
 
 export interface BoundingBox {
   x: number;
@@ -42,9 +42,7 @@ export interface BoundingBox {
 }
 
 export interface VisualLine {
-  /** Zero-based index across all detected lines on the page. */
   index: number;
-  /** Zero-based index among navigable lines, or -1 if skipped (header/footer). */
   navigableIndex: number;
   pageNumber: number;
   text: string;
@@ -52,9 +50,14 @@ export interface VisualLine {
   baselineY: number;
   fontSize: number;
   role: LineRole;
+  column: LineColumn;
   navigable: boolean;
   hasSuperscript: boolean;
   hasDropCap: boolean;
+  /** True when a clear vertical paragraph break precedes this line. */
+  startsParagraph: boolean;
+  /** Shared identifier for contiguous code, equation, or caption blocks. */
+  blockId?: string;
   fragmentCount: number;
 }
 
@@ -79,7 +82,16 @@ export interface PageLayout {
   height: number;
   rotation: PageRotation;
   bodyFontSize: number;
+  columnCount: 1 | 2 | 3;
+  /** Bounding box of all navigable content (used by Smart Auto-Crop Margins). */
+  contentBounds: BoundingBox | null;
   lines: VisualLine[];
   navigableLineIndices: number[];
   reliability: PageReliability;
+}
+
+export interface OutlineNode {
+  title: string;
+  pageNumber: number | null;
+  children: OutlineNode[];
 }

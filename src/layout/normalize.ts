@@ -2,10 +2,66 @@ import type { NormalizedFragment, PageRotation, RawTextItem } from '../types/lay
 
 const RTL_CHAR_RE = /[\u0590-\u08FF\uFB1D-\uFEFC]/;
 
+type Matrix6 = readonly [number, number, number, number, number, number];
+
 /**
- * Normalizes raw PDF.js TextItems (bottom-left PDF user-space coordinates)
- * into upright top-left page-space coordinates at scale 1.0, accounting for
- * page rotation (0, 90, 180, 270) and deduplicating faux-bold glyph stamps.
+ * Standard 2D affine matrix multiplication [a, b, c, d, e, f] (identical to
+ * pdfjsLib.Util.transform) with zero external runtime dependency.
+ */
+function multiplyTransform(m1: Matrix6, m2: Matrix6): Matrix6 {
+  return [
+    m1[0] * m2[0] + m1[2] * m2[1],
+    m1[1] * m2[0] + m1[3] * m2[1],
+    m1[0] * m2[2] + m1[2] * m2[3],
+    m1[1] * m2[2] + m1[3] * m2[3],
+    m1[0] * m2[4] + m1[2] * m2[5] + m1[4],
+    m1[1] * m2[4] + m1[3] * m2[5] + m1[5],
+  ];
+}
+
+/**
+ * Builds the exact PDF.js upright viewport transform matrix (scale = 1.0,
+ * origin top-left, y downward) for page rotations 0, 90, 180, and 270.
+ */
+function buildUprightViewportTransform(
+  pageWidth: number,
+  pageHeight: number,
+  rotation: PageRotation,
+): { transform: Matrix6; uprightWidth: number; uprightHeight: number } {
+  switch (rotation) {
+    case 90:
+      return {
+        transform: [0, 1, 1, 0, 0, 0],
+        uprightWidth: pageHeight,
+        uprightHeight: pageWidth,
+      };
+    case 180:
+      return {
+        transform: [-1, 0, 0, 1, pageWidth, 0],
+        uprightWidth: pageWidth,
+        uprightHeight: pageHeight,
+      };
+    case 270:
+      return {
+        transform: [0, -1, -1, 0, pageHeight, pageWidth],
+        uprightWidth: pageHeight,
+        uprightHeight: pageWidth,
+      };
+    case 0:
+    default:
+      return {
+        transform: [1, 0, 0, -1, 0, pageHeight],
+        uprightWidth: pageWidth,
+        uprightHeight: pageHeight,
+      };
+  }
+}
+
+/**
+ * Normalizes raw PDF.js TextItems into upright top-left page-space coordinates
+ * at scale 1.0 by composing the upright viewport matrix with each item's
+ * affine transform. Preserves real horizontal width/height on rotated pages,
+ * filters vertical rotated chart/axis labels, and deduplicates faux-bold stamps.
  */
 export function normalizeTextItems(
   items: readonly RawTextItem[],
@@ -13,8 +69,8 @@ export function normalizeTextItems(
   pageHeight: number,
   rotation: PageRotation,
 ): { fragments: NormalizedFragment[]; uprightWidth: number; uprightHeight: number } {
-  const uprightWidth = rotation === 90 || rotation === 270 ? pageHeight : pageWidth;
-  const uprightHeight = rotation === 90 || rotation === 270 ? pageWidth : pageHeight;
+  const { transform: vpTransform, uprightWidth, uprightHeight } =
+    buildUprightViewportTransform(pageWidth, pageHeight, rotation);
 
   const rawFragments: NormalizedFragment[] = [];
 
@@ -24,48 +80,31 @@ export function normalizeTextItems(
       continue;
     }
 
-    const [a, b, c, d, tx, ty] = item.transform;
+    const composed = multiplyTransform(vpTransform, item.transform);
+    const [a, b, c, d, tx, ty] = composed;
+
+    // Filter vertically oriented labels (45°..135° in upright page space, such
+    // as Y-axis labels on charts) so they never merge into horizontal prose.
+    if (Math.abs(b) > 0.01 || Math.abs(c) > 0.01) {
+      const angleDeg = Math.abs((Math.atan2(b, a) * 180) / Math.PI);
+      if (angleDeg >= 45 && angleDeg <= 135) {
+        continue;
+      }
+    }
+
     const fontSize = Math.max(
       1,
       Math.hypot(a, b) || Math.hypot(c, d) || item.height || 10,
     );
-    const fragWidth = Math.max(0.5, Math.abs(item.width) || cleaned.length * fontSize * 0.45);
-    const fragHeight = Math.max(fontSize, Math.abs(item.height) || fontSize * 1.15);
+    const width = Math.max(
+      0.5,
+      Math.abs(item.width) || cleaned.length * fontSize * 0.45,
+    );
+    const height = Math.max(fontSize, Math.abs(item.height) || fontSize * 1.15);
 
-    // Map PDF user-space (origin bottom-left, y upward) into upright top-left space
-    let x: number;
-    let baselineY: number;
-    let width = fragWidth;
-    let height = fragHeight;
-
-    switch (rotation) {
-      case 90: {
-        x = pageHeight - ty;
-        baselineY = tx;
-        width = fragHeight;
-        height = fragWidth;
-        break;
-      }
-      case 180: {
-        x = pageWidth - tx - fragWidth;
-        baselineY = ty;
-        break;
-      }
-      case 270: {
-        x = ty;
-        baselineY = pageWidth - tx;
-        width = fragHeight;
-        height = fragWidth;
-        break;
-      }
-      case 0:
-      default: {
-        x = tx;
-        baselineY = pageHeight - ty;
-        break;
-      }
-    }
-
+    // Handle 180-degree mirrored horizontal runs cleanly
+    const x = a < 0 ? tx - width : tx;
+    const baselineY = ty;
     const ascent = height * 0.82;
     const y = Math.max(0, baselineY - ascent);
     const dir: 'ltr' | 'rtl' =
@@ -102,10 +141,6 @@ export function normalizeTextItems(
   return { fragments: deduped, uprightWidth, uprightHeight };
 }
 
-/**
- * Computes the character-weighted median font size on a page to anchor
- * relative tolerances (baseline clustering, superscripts, drop caps, headings).
- */
 export function estimateBodyFontSize(fragments: readonly NormalizedFragment[]): number {
   if (fragments.length === 0) return 12;
 

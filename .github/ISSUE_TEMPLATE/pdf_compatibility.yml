@@ -1,0 +1,37 @@
+name: PDF Compatibility Report
+description: Report a real-world PDF where line detection or layout classification failed
+labels: ["compatibility", "layout"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Public PDF link or source (optional)
+      description: Share a public-domain or CC link if possible. Never upload private files.
+      placeholder: https://arxiv.org/pdf/...
+  - type: dropdown
+    id: layout-type
+    attributes:
+      label: Layout type
+      options:
+        - Single-column book / prose
+        - Two-column academic paper
+        - Table / financial report
+        - Scanned / image-only PDF
+        - Rotated / mixed page sizes
+        - Right-to-left (RTL)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: failure-mode
+    attributes:
+      label: What went wrong?
+      description: Describe the mismatch (e.g. superscript split into extra line, drop cap merged lines, missed header). Attach a Debug (?debug=1) screenshot if possible.
+    validations:
+      required: true
+  - type: checkboxes
+    id: manual-ruler
+    attributes:
+      label: Manual Ruler fallback
+      options:
+        - label: Did LineFocus offer or work cleanly with the Manual Ruler on this page?

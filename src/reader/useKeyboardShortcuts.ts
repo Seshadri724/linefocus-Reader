@@ -6,9 +6,20 @@ export interface KeyboardShortcutHandlers {
   manualRulerEnabled: boolean;
   onNextLine: () => void;
   onPrevLine: () => void;
+  onNextParagraph: () => void;
+  onPrevParagraph: () => void;
   onToggleFocus: () => void;
+  onToggleManualRuler: () => void;
+  onToggleMaskNextLine: () => void;
+  onReturnToAnchor: () => void;
+  onBookmarkLine: () => void;
+  onTogglePacer: () => void;
+  onOpenPalette: () => void;
   onSetClearLines: (count: ClearLinesCount) => void;
   onShiftRevealChange: (revealed: boolean) => void;
+  onZoomIn: () => void;
+  onZoomOut: () => void;
+  onZoomReset: () => void;
   onNudgeRuler: (deltaPx: number) => void;
   onResizeRuler: (deltaPx: number) => void;
   onShowChrome: () => void;
@@ -26,7 +37,16 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcutHandlers): void {
     if (!handlers.enabled) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      // Never hijack browser shortcuts (Cmd/Ctrl/Alt combinations)
+      if ((event.ctrlKey || event.metaKey) && (event.key === 'k' || event.key === 'K')) {
+        event.preventDefault();
+        handlers.onOpenPalette();
+        return;
+      }
+      if (event.altKey && event.key === 'ArrowLeft' && !isEditableTarget(event.target)) {
+        event.preventDefault();
+        handlers.onReturnToAnchor();
+        return;
+      }
       if (event.ctrlKey || event.metaKey || event.altKey) {
         return;
       }
@@ -36,12 +56,10 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcutHandlers): void {
         return;
       }
 
-      // Never hijack typing in inputs, sliders, or selects
       if (isEditableTarget(event.target)) {
         return;
       }
 
-      // Allow Space/Enter on focused buttons to trigger the button normally
       if (
         event.key === ' ' &&
         event.target instanceof HTMLElement &&
@@ -70,10 +88,55 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcutHandlers): void {
           }
           break;
         }
+        case 'j':
+        case 'J': {
+          event.preventDefault();
+          if (!handlers.manualRulerEnabled) {
+            handlers.onNextParagraph();
+          }
+          break;
+        }
+        case 'k':
+        case 'K': {
+          event.preventDefault();
+          if (!handlers.manualRulerEnabled) {
+            handlers.onPrevParagraph();
+          }
+          break;
+        }
         case 'f':
         case 'F': {
           event.preventDefault();
           handlers.onToggleFocus();
+          break;
+        }
+        case 'p':
+        case 'P': {
+          event.preventDefault();
+          handlers.onTogglePacer();
+          break;
+        }
+        case 'b':
+        case 'B': {
+          event.preventDefault();
+          handlers.onBookmarkLine();
+          break;
+        }
+        case 'r':
+        case 'R': {
+          event.preventDefault();
+          handlers.onToggleManualRuler();
+          break;
+        }
+        case 'm':
+        case 'M': {
+          event.preventDefault();
+          handlers.onToggleMaskNextLine();
+          break;
+        }
+        case 'Backspace': {
+          event.preventDefault();
+          handlers.onReturnToAnchor();
           break;
         }
         case '1': {
@@ -89,6 +152,22 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcutHandlers): void {
         case '5': {
           event.preventDefault();
           handlers.onSetClearLines(5);
+          break;
+        }
+        case '+':
+        case '=': {
+          event.preventDefault();
+          handlers.onZoomIn();
+          break;
+        }
+        case '-': {
+          event.preventDefault();
+          handlers.onZoomOut();
+          break;
+        }
+        case '0': {
+          event.preventDefault();
+          handlers.onZoomReset();
           break;
         }
         case '[': {

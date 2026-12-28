@@ -117,17 +117,27 @@ describe('detectPageLines — single-column book accuracy', () => {
       rotation: 90,
       hasVisualContent: true,
       items: [
+        // Real PDF items on a 90° clockwise-rotated page carry a counter-rotated
+        // transform [0, 12, -12, 0, tx, ty] so they render horizontally upright
+        // after composing with the viewport matrix [0, 1, 1, 0, 0, 0].
         {
           str: 'Rotated line one',
           width: 120,
           height: 12,
-          transform: [12, 0, 0, 12, 100, 700],
+          transform: [0, 12, -12, 0, 100, 120],
         },
         {
           str: 'Rotated line two',
           width: 120,
           height: 12,
-          transform: [12, 0, 0, 12, 122, 700],
+          transform: [0, 12, -12, 0, 122, 120],
+        },
+        // Vertical axis label in upright space (should be filtered out)
+        {
+          str: 'Y-AXIS',
+          width: 40,
+          height: 10,
+          transform: [10, 0, 0, 10, 40, 50],
         },
       ],
     });

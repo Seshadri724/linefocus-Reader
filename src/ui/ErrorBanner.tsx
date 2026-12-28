@@ -9,6 +9,7 @@ export interface ErrorBannerProps {
   onEnableManualRuler: () => void;
   onDismissError: () => void;
   onDismissAdvisory: () => void;
+  onDismissStorageWarning?: () => void;
 }
 
 export const ErrorBanner: React.FC<ErrorBannerProps> = ({
@@ -19,6 +20,7 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   onEnableManualRuler,
   onDismissError,
   onDismissAdvisory,
+  onDismissStorageWarning,
 }) => {
   if (!error && !advisoryMessage && !storageWarning) return null;
 
@@ -47,7 +49,7 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
             {showManualRulerAction && (
               <button
                 type="button"
-                className="banner-btn banner-btn-primary"
+                className="banner-btn"
                 onClick={onEnableManualRuler}
               >
                 Use Manual Ruler
@@ -66,8 +68,18 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
       )}
 
       {storageWarning && (
-        <div className="banner banner-storage" role="status">
+        <div className="banner banner-storage" role="status" data-testid="storage-banner">
           <span>{storageWarning}</span>
+          {onDismissStorageWarning && (
+            <button
+              type="button"
+              className="banner-btn"
+              onClick={onDismissStorageWarning}
+              aria-label="Dismiss storage notice"
+            >
+              Dismiss
+            </button>
+          )}
         </div>
       )}
     </div>

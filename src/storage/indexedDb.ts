@@ -125,11 +125,81 @@ class IndexedDbStorageBackend implements StorageBackend {
   }
 }
 
+const LS_SETTINGS_KEY = 'linefocus-reader:settings-v1';
+const LS_DOC_PREFIX = 'linefocus-reader:doc-v1:';
+
+export class LocalStorageBackend implements StorageBackend {
+  readonly isPersistent = true;
+
+  async getGlobalSettings(): Promise<GlobalSettings | null> {
+    try {
+      const raw = window.localStorage.getItem(LS_SETTINGS_KEY);
+      return raw ? (JSON.parse(raw) as GlobalSettings) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async saveGlobalSettings(settings: GlobalSettings): Promise<void> {
+    window.localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settings));
+  }
+
+  async getDocumentState(
+    fingerprint: string,
+  ): Promise<DocumentReadingState | null> {
+    try {
+      const raw = window.localStorage.getItem(`${LS_DOC_PREFIX}${fingerprint}`);
+      return raw ? (JSON.parse(raw) as DocumentReadingState) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async saveDocumentState(state: DocumentReadingState): Promise<void> {
+    window.localStorage.setItem(
+      `${LS_DOC_PREFIX}${state.fingerprint}`,
+      JSON.stringify(state),
+    );
+  }
+
+  async deleteAllData(): Promise<void> {
+    window.localStorage.removeItem(LS_SETTINGS_KEY);
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (key && key.startsWith(LS_DOC_PREFIX)) {
+        keysToRemove.push(key);
+      }
+    }
+    for (const key of keysToRemove) {
+      window.localStorage.removeItem(key);
+    }
+  }
+}
+
+function tryLocalStorageFallback(): LocalStorageBackend | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return null;
+    }
+    const probeKey = 'linefocus-reader:probe';
+    window.localStorage.setItem(probeKey, '1');
+    window.localStorage.removeItem(probeKey);
+    return new LocalStorageBackend();
+  } catch {
+    return null;
+  }
+}
+
 export async function openStorageBackend(): Promise<{
   backend: StorageBackend;
   warning: string | null;
 }> {
   if (typeof indexedDB === 'undefined') {
+    const ls = tryLocalStorageFallback();
+    if (ls) {
+      return { backend: ls, warning: null };
+    }
     return {
       backend: new MemoryStorageBackend(),
       warning:
@@ -162,6 +232,10 @@ export async function openStorageBackend(): Promise<{
       warning: null,
     };
   } catch {
+    const ls = tryLocalStorageFallback();
+    if (ls) {
+      return { backend: ls, warning: null };
+    }
     return {
       backend: new MemoryStorageBackend(),
       warning:

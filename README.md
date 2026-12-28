@@ -1,95 +1,77 @@
-# LineFocus — Local-First PDF Reader with Line Focus
+# LineFocus (`0.1.0`)
 
-A calm, local-first desktop PDF reader built with **TypeScript (strict)**, **React 19**, **Vite 8**, **pdfjs-dist 6.5.438**, **IndexedDB**, **Vitest**, **Playwright**, and **vite-plugin-pwa**.
+**A local-only, open-source line-focus reader for PDFs that preserves the original page layout, moves smoothly with your eyes, and falls back to a manual ruler when detection is unreliable.**
 
-LineFocus keeps the active line sharp while gently dimming the surrounding page—preserving the original PDF rendering (no text reflow) so readers stay oriented across long single-column books without losing the ability to look back.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Key Features (v1)
+> **Status: Early Alpha (`0.1.0`).** All PDF processing runs strictly in your browser with a strict `connect-src 'self'` CSP and zero external requests. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for measured real-world corpus results and current layout limits.
 
-- **Local-first & Private**: Files never leave your device. Zero accounts, zero analytics, zero third-party network requests, and full offline PWA support.
-- **Visual Line Detection (`src/layout/`)**:
-  - Normalizes PDF.js text positions to upright, zoom-invariant page coordinates (handling `0°`, `90°`, `180°`, `270°` rotation and mixed page sizes).
-  - Clusters text runs by baseline using font-size-relative tolerances (`±0.35 × fontSize`), ordered left-to-right.
-  - Handles superscripts/subscripts, drop caps, headings, footnotes, running headers, and page numbers.
-  - Automatically flags unreliable layouts (scanned/image-only pages, two-column pages, dense tables, and RTL text) and offers the **Manual Ruler**.
-- **Focus Overlay & Calm Navigation**:
-  - Dim-only scrim (no blur by default) with a crisp `1`, `3`, or `5`-line clear window centered on the active line.
-  - Anchors the active line slightly above viewport center (`~42%` from top), transitions smoothly across pages, and skips blank pages.
-  - Auto-hiding toolbar during keyboard reading; returns on pointer movement, keyboard focus, or `Esc`.
-  - Respects `prefers-reduced-motion: reduce`.
-- **Manual Ruler**: Adjustable height (`[` / `]` or drag handle), movable by mouse drag or `↑` / `↓` keys.
-- **Per-Document Persistence**: Remembers page, line index, zoom, focus state, and ruler settings per PDF fingerprint in IndexedDB, with an in-memory fallback when storage is unavailable and a one-click **Clear data** button.
-- **Debug View (`?debug=1` or Debug toggle)**: Draws every detected line bounding box, baseline, index, role, superscript/drop-cap marker, and page reliability classification.
+## What It Does Today
 
-## Keyboard Shortcuts
+- **Strictly local-only**: Files stay in your browser. Zero accounts, zero analytics, zero external font/CDN/API requests — enforced by CSP (`connect-src 'self'`) and verifiable in DevTools.
+- **Original layout preserved**: Renders PDF pages to `<canvas>` with PDF.js's native selectable/screen-reader text layer — no destructive text reflow.
+- **Perceptual line focus & Manual Ruler**:
+  - `1` / `3` / `5`-line sharp window with **asymmetric parafoveal look-ahead**, **return-sweep left-edge pulse**, **cooling-ink fade trail**, **spring-damped glide** (instant snap when rapid stepping), and **paragraph breath-mark detents**.
+  - **Passive Drift Guard** (subtle breathing cue when idle > 2.5× expected line dwell time), **ambient 2px "minutes left" edge ribbon** with clickable heat-ghosts for paused/re-read lines, and **directly grabbable window lips**.
+  - **Finger-in-the-book return anchor** (`Backspace` / `Alt+←` snaps back after jumping to figures, search matches, outline items, or far clicks).
+  - **Structural squint peek** (hold `Shift` to reveal the full page with subtle heading/paragraph/block markers).
+  - **Active-recall study mode** (`M` softly masks the next line until you advance).
+  - **Optional tactile micro-tick audio** (Web Audio synthesized, default off, zero assets) and **magnetic elastic wheel detents**.
+  - **Manual Ruler fallback** (pinned per page) for scanned, dense-table, or RTL pages.
+- **Navigation & study tools**: Document outline / bookmarks drawer, cross-line & hyphenated full-document text search, line bookmarks with Markdown export, command palette (`Ctrl+K`), WPM auto-pacer with line-sweep cursor, local Web Speech read-along, auto-crop margins, and blank-page skipping.
+- **Local persistence & offline PWA**: Remembers reading position, pinned ruler pages, bookmarks, and preferences in IndexedDB (with in-memory fallback), optional OPFS "Continue reading" shelf, OS PDF file handler (`launchQueue`), and one-click **Options → Clear all local data**.
+
+## Keyboard Controls
 
 | Key | Action |
 | --- | --- |
 | `↓` or `Space` | Next line (or nudge Manual Ruler down) |
 | `↑` | Previous line (or nudge Manual Ruler up) |
-| `F` | Toggle line focus on / off |
+| `J` / `K` | Next / previous paragraph |
+| `F` | Toggle line focus (restores focus on a pinned Manual Ruler page without clearing other pages' pins) |
+| `R` | Pin / unpin Manual Ruler for the current page |
+| `M` | Toggle active-recall next-line mask |
 | `1`, `3`, `5` | Set clear window to 1, 3, or 5 lines |
-| Hold `Shift` | Temporarily reveal full page |
+| Hold `Shift` | Temporarily reveal full page with structural squint highlights |
+| `Backspace` / `Alt+←` | Snap back to return anchor after a jump |
+| `B` | Bookmark current line |
+| `P` | Toggle WPM auto-pacer |
+| `Ctrl+K` / `Cmd+K` | Open Command Palette |
+| `+` / `-` / `0` | Zoom in / out / reset |
 | Click any line | Jump focus directly to that line |
-| `[` / `]` | Decrease / increase Manual Ruler height |
-| `Esc` | Reveal toolbar controls |
+| Drag top/bottom window lip | Resize clear window (snaps to 1 / 3 / 5 lines) |
+| `[` / `]` | Resize Manual Ruler height |
+| `Esc` | Reveal toolbar controls / close drawer |
 
-Shortcuts automatically ignore text inputs, selects, focused buttons (`Space`), and standard browser modifier combinations (`Ctrl`/`Cmd`/`Alt`).
+## Local Development
 
-## Getting Started
-
-Requires **Node.js >= 20.19.0** (for Vite 8 and `vite-plugin-pwa` 2.0) and Python 3 (optional, only if regenerating PDF test fixtures).
+Requires **Node.js >= 20.19.0**.
 
 ```bash
 npm install
 npm run dev
 ```
 
-### Build & Test Commands
-
 ```bash
-# Strict TypeScript check + production PWA build
-npm run build
-
-# Unit & line-detection accuracy tests (Vitest)
-npm test
-
-# Zero-dependency Node layout accuracy verification (runs offline)
-npm run verify:layout
-
-# Playwright E2E tests (Chromium & Firefox against production build)
-npx playwright install
-npm run test:e2e
+npm run typecheck      # Strict TypeScript check
+npm test               # Vitest unit & property tests
+npm run verify:layout  # Zero-dep offline layout verification
+npm run build          # Production PWA bundle (set VITE_BASE_PATH for subpath hosting)
+npm run check:budget   # Check initial JS gzip size against 250 KB target
+npm run test:e2e       # Playwright E2E (Chromium + Firefox)
+npm run test:corpus    # Run real-world PDF corpus (requires network)
 ```
 
-## Verification & Accuracy Report
+## Known Limitations (`0.1.0`)
 
-Executed offline on `Linux x86_64` (2 vCPU, 7.8 GiB RAM, Node `v18.20.4`) via `npm run verify:layout` against the redistributable fixtures in `fixtures/single-column-book.pdf` and `fixtures/edge-cases.pdf`:
+- **No OCR in v1**: Image-only / scanned PDFs are detected and directed to the Manual Ruler (removing external-CDN OCR keeps the zero-network privacy promise intact).
+- **Complex layout limits**: Single-column prose and most two-column, three-column, and asymmetric sidebar layouts are segmented automatically via recursive XY-Cut; dense tables and RTL scripts fall back to the Manual Ruler. Check [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for measured real-world results.
+- **Tuned defaults still evolving**: Perceptual timing, cooling trail, and drift-guard thresholds honor `prefers-reduced-motion` and are toggled under **Options**.
 
-- **Single-column line detection accuracy**: **31 / 31 lines (100.00%)** matched against `fixtures/ground-truth.json` (target: `>= 98%`) in **4.62 ms** total across 4 pages (including drop cap, inline superscripts, headings, footnotes, running headers, page numbers, and blank-page detection).
-- **Unsupported layout classification**: **6 / 6 passed** (`multi-column`, `table`, `landscape`, `scanned`, `blank`, `rtl`).
+## Not Planned
 
-> **Note on browser & build verification**: `npm install`, `tsc -b`, `vite build`, `vitest`, and `playwright test` require network access to install npm packages and Node `>= 20.19.0`. Run the commands above on a networked machine (or enable internet access in the workspace settings) to execute the full Vite build, Vitest suite, Playwright E2E suite, and the 300-page / 20 MB browser performance benchmark.
+Accounts, cloud sync, telemetry, external CDN assets, AI summarization/chat, or anything that makes an outbound network request.
 
-## Security & Deployment
+## License
 
-Every PDF is treated as untrusted:
-- `pdfjs-dist` is pinned to `6.5.438` (includes the fix for `CVE-2026-16633`).
-- `isEvalSupported: false`, `enableScripting: false`, and `useSystemFonts: false` are enforced in `src/pdf/pdfLoader.ts`.
-- PDF.js worker is bundled locally (zero CDN fetches).
-
-Deploy the static `dist/` directory to any HTTPS static host (Cloudflare Pages, Netlify, GitHub Pages, Nginx, Caddy) and configure these HTTP response headers:
-
-```http
-Content-Security-Policy: default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';
-X-Content-Type-Options: nosniff
-Referrer-Policy: no-referrer
-Permissions-Policy: camera=(), microphone=(), geolocation=()
-```
-
-## Known Limitations (v1)
-
-- **Single-column LTR focus**: Two-column layouts, dense tables, and right-to-left scripts are detected and routed to the Manual Ruler; automatic column segmentation and RTL line stepping are deferred to v2.
-- **No OCR**: Scanned/image-only PDFs are detected and routed to the Manual Ruler.
-- **Encrypted PDFs**: Password-protected PDFs display a clear message and must be unlocked locally before opening.
-- **Large files**: A `150 MB` safety cap protects desktop browser memory.
+[MIT](LICENSE)
