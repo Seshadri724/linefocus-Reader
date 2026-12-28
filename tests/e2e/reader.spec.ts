@@ -95,6 +95,30 @@ test.describe('LineFocus PDF Reader E2E', () => {
   }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'LineFocus' })).toBeVisible();
+    // Wait until the PWA Service Worker has installed, precached dynamic PDF.js
+    // chunks/workers/fonts, and claimed control before cutting the network.
+    await page.evaluate(async () => {
+      const sw = (
+        navigator as unknown as {
+          serviceWorker?: {
+            ready: Promise<unknown>;
+            controller: unknown;
+            addEventListener: (
+              type: string,
+              listener: () => void,
+              opts: { once: boolean },
+            ) => void;
+          };
+        }
+      ).serviceWorker;
+      if (!sw) return;
+      await sw.ready;
+      if (!sw.controller) {
+        await new Promise<void>((resolve) => {
+          sw.addEventListener('controllerchange', () => resolve(), { once: true });
+        });
+      }
+    });
     await context.setOffline(true);
     await page.getByTestId('empty-file-input').setInputFiles(BOOK_PDF);
     await expect(page.getByTestId('page-counter')).toHaveText('Page 1 / 4');

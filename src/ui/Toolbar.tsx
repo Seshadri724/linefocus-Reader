@@ -90,6 +90,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   onUpdateSettings,
   onDeleteAllData,
 }) => {
+  const headerRef = useRef<HTMLElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [pageDraft, setPageDraft] = useState(String(activePage));
   const [optionsOpen, setOptionsOpen] = useState(false);
@@ -97,6 +98,22 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   useEffect(() => {
     setPageDraft(String(activePage));
   }, [activePage]);
+
+  // Keep --toolbar-offset in sync with the actual wrapped height of the toolbar
+  // so advisory/error banners and drawers never sit underneath a multi-row header.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof document === 'undefined') return;
+    const sync = () => {
+      const h = visible ? Math.ceil(el.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--toolbar-offset', `${h}px`);
+    };
+    sync();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visible, fileName, searchQuery]);
 
   const commitPageJump = () => {
     const parsed = Number.parseInt(pageDraft, 10);
@@ -109,6 +126,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
 
   return (
     <header
+      ref={headerRef}
       className={`reader-toolbar ${visible ? 'is-visible' : 'is-hidden'}`}
       role="banner"
       aria-label="Reader controls"

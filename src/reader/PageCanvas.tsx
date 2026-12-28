@@ -221,6 +221,7 @@ export const PageCanvas: React.FC<PageCanvasProps> = ({
       />
       <div
         ref={textLayerRef}
+        role="group"
         className="textLayer pdf-text-layer"
         data-testid={`text-layer-p${pageNumber}`}
         aria-label={`Text content of page ${pageNumber}`}
